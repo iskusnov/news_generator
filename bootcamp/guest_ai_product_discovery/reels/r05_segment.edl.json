@@ -1,0 +1,58 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 47.76,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 5116.44,
+   "src_out": 5118.12,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0,
+   "img": "sl/p-32.png"
+  },
+  {
+   "src_in": 5108.44,
+   "src_out": 5114.52,
+   "rec": 1.68,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-31.png"
+  },
+  {
+   "src_in": 5116.4,
+   "src_out": 5128.28,
+   "rec": 7.76,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-32.png"
+  },
+  {
+   "src_in": 5133.04,
+   "src_out": 5141.48,
+   "rec": 19.64,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-32.png"
+  },
+  {
+   "src_in": 5142.0,
+   "src_out": 5151.76,
+   "rec": 28.08,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-32.png"
+  },
+  {
+   "src_in": 5170.48,
+   "src_out": 5180.4,
+   "rec": 37.84,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-32.png"
+  }
+ ],
+ "covers": []
+}

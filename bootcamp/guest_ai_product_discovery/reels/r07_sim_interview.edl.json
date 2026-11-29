@@ -1,0 +1,42 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 52.38,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 5617.26,
+   "src_out": 5625.16,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0,
+   "img": "sl/p-39.png"
+  },
+  {
+   "src_in": 5581.28,
+   "src_out": 5590.16,
+   "rec": 7.9,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-39.png"
+  },
+  {
+   "src_in": 5600.52,
+   "src_out": 5625.16,
+   "rec": 16.78,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-39.png"
+  },
+  {
+   "src_in": 5634.84,
+   "src_out": 5645.8,
+   "rec": 41.42,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-39.png"
+  }
+ ],
+ "covers": []
+}

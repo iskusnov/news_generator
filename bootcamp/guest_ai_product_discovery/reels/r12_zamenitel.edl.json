@@ -1,0 +1,82 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 50.88,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 4873.36,
+   "src_out": 4877.88,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0,
+   "img": "sl/p-28.png"
+  },
+  {
+   "src_in": 4856.56,
+   "src_out": 4859.52,
+   "rec": 4.52,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-28.png"
+  },
+  {
+   "src_in": 4859.72,
+   "src_out": 4865.36,
+   "rec": 7.48,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-28.png"
+  },
+  {
+   "src_in": 4865.96,
+   "src_out": 4873.16,
+   "rec": 13.12,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-28.png"
+  },
+  {
+   "src_in": 4873.36,
+   "src_out": 4882.4,
+   "rec": 20.32,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-28.png"
+  },
+  {
+   "src_in": 4889.44,
+   "src_out": 4894.92,
+   "rec": 29.36,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-28.png"
+  },
+  {
+   "src_in": 4895.32,
+   "src_out": 4898.36,
+   "rec": 34.84,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-28.png"
+  },
+  {
+   "src_in": 4899.44,
+   "src_out": 4910.28,
+   "rec": 37.88,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-28.png"
+  },
+  {
+   "src_in": 4910.56,
+   "src_out": 4912.72,
+   "rec": 48.72,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-28.png"
+  }
+ ],
+ "covers": []
+}

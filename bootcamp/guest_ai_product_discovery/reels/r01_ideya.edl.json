@@ -1,0 +1,50 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 37.44,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 7521.04,
+   "src_out": 7524.32,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0,
+   "img": "sl/p-62q.png"
+  },
+  {
+   "src_in": 7450.0,
+   "src_out": 7456.52,
+   "rec": 3.28,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-61.png"
+  },
+  {
+   "src_in": 7456.88,
+   "src_out": 7469.4,
+   "rec": 9.8,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-61.png"
+  },
+  {
+   "src_in": 7470.32,
+   "src_out": 7476.0,
+   "rec": 22.32,
+   "tag": "main",
+   "scale": 1.12,
+   "img": "sl/p-61.png"
+  },
+  {
+   "src_in": 7521.04,
+   "src_out": 7530.48,
+   "rec": 28.0,
+   "tag": "main",
+   "scale": 1.0,
+   "img": "sl/p-62q.png"
+  }
+ ],
+ "covers": []
+}
