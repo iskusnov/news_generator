@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
 (async () => {
   const [dp, out] = process.argv.slice(2);
   const data = fs.readFileSync(dp, 'utf8');
-  const b = await chromium.launch(); const p = await b.newPage();
+  const b = await chromium.launch({executablePath:process.env.HYPERFRAMES_BROWSER_PATH||undefined}); const p = await b.newPage();
   await p.addInitScript(`window.DATA=${data}`);
   await p.goto('file://' + path.join(__dirname, process.env.TPL || 'cheatsheet.html'));
   await p.evaluate(() => document.fonts.ready.then(() => 1));

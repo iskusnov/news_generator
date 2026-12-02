@@ -71,7 +71,7 @@ ${s.photo?`<img src="${s.photo}" style="position:absolute;inset:0;width:100%;hei
 <div style="position:absolute;left:1568px;top:${y+840}px;width:320px;height:6px;border-radius:3px;background:#3A3C42"><div style="width:${Math.round((s.progress||0)*100)}%;height:100%;border-radius:3px;background:var(--paper)"></div></div>`},
 qside3:s=>{const y=s.top||117;return `<div style="position:absolute;left:1568px;top:${y}px;width:320px;height:320px;border-radius:8px;background:var(--warm);display:grid;place-items:center">
 <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4"/><path d="M12 14.2h.01"/></svg></div>
-<div style="position:absolute;left:1568px;top:${y+324}px;width:320px;height:120px;background:var(--ink);color:var(--paper)">
+<div style="position:absolute;left:1568px;top:${y+324}px;width:320px;height:164px;background:var(--ink);color:var(--paper)">
 <div style="margin-top:20px;font-weight:700;font-size:34px;line-height:1.1">${esc(s.label||'Вопрос из зала')}</div>
 <div style="margin-top:12px;color:#A8AAB0;font-size:18px" class="mono">${esc(s.sub||'Участник потока')}</div></div>`},
 // speakerbox: когда демонстрации экрана нет, а камера лектора выключена — карточка лектора в окне экрана (урок 19.11)

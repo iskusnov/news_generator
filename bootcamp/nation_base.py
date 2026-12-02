@@ -48,7 +48,11 @@ def base(edl_p, g_p, SCR, CAM, AUD, JD):
         # окно Zoom с камерой в углу демонстрации закрываем белой подложкой с логотипом «Нэйшн» (решение Антона 13.11, вариант A;
         # graphics/nation/zoom_plate.html → gfx/zoom_plate.png, кладётся поверх кадра ниже, кроме полноэкранной камеры и шторок)
         # setpts=PTS-STARTPTS: после -ss первый кадр исходника приходит не в 0 → fps терял кадр 0 → вспышка чёрного кадра на стыке кусков (136 шт. в уроке 12.11)
-        fc.append(f'[0:v]setpts=PTS-STARTPTS,fps={FPS},scale=1920:1080,setsar=1,split[sf][sx];[sx]scale={SW}:{SH}[sc]')
+        # 01.12: экран Zoom 1760×900 — демонстрация слева, окно камеры справа вне слайда: NB_SCROP (crop w:h:x:y) вырезает
+        # слайд 16:9 (окно Zoom в кадр не попадает), NB_NSCROP — область видео активного спикера, когда демонстрации нет
+        sc_c = f"crop={os.environ['NB_SCROP']}," if os.environ.get('NB_SCROP') else ''
+        ns_c = f"crop={os.environ['NB_NSCROP']}," if os.environ.get('NB_NSCROP') else ''
+        fc.append(f'[0:v]setpts=PTS-STARTPTS,fps={FPS},split[sf0][sx];[sf0]{ns_c}scale=1920:1080,setsar=1[sf];[sx]{sc_c}scale={SW}:{SH},setsar=1[sc]')
         fc.append(f'[{cur}][sc]overlay={SX}:{SY}[l1]')
         # страницы PDF лектора вместо записи экрана (урок 24.11): G['slides'] = [[src_a, src_b, png_1920x1080_с_слайдом_в_окне_экрана]]
         cur = 'l1'
@@ -77,6 +81,11 @@ def base(edl_p, g_p, SCR, CAM, AUD, JD):
         qs = [x for x in G['qside'] if ov(x[0], x[1], S, nf)]
         if qs:
             iq = img(G['qside_png']); fc.append(f"[{cur}][{iq}:v]overlay=0:0:enable='{'+'.join(btw(a, b) for a, b in qs)}'[l4]"); cur = 'l4'
+        nsf = bool(os.environ.get('NB_NSFIRST'))   # 01.12: шторки, термины и цитаты видны и поверх полноэкранной камеры
+        ns = [x for x in G['noshare'] if ov(x[0], x[1], S, nf)]
+        if nsf:
+            if ns: fc.append(f"[{cur}][sf]overlay=0:0:enable='{'+'.join(btw(a, b) for a, b in ns)}'[o0]"); cur = 'o0'
+            else: fc.append('[sf]nullsink')
         for c in G['cards']:
             if c['id'] == 'speaker' or not ov(c['from'], c['to'], S, nf): continue
             if c['kind'] != 'chapter' and c['to'] - S < 0.5: continue   # плашка уходит в первые 0,5 с куска: fade с st<0 вешает ffmpeg на Mac (24.11)
@@ -90,8 +99,8 @@ def base(edl_p, g_p, SCR, CAM, AUD, JD):
             else:
                 fc.append(f"[{ic}:v]format=rgba," + (f"fade=t=in:st={a - S:.3f}:d=0.45:alpha=1," if a >= S else "") + f"fade=t=out:st={b - S - 0.45:.3f}:d=0.45:alpha=1[c{n}]")
                 fc.append(f"[{cur}][c{n}]overlay=0:0:enable='{btw(a, b)}'[n{n}]"); cur = f'n{n}'
-        ns = [x for x in G['noshare'] if ov(x[0], x[1], S, nf)]
-        if ns:
+        if nsf: pass
+        elif ns:
             fc.append(f"[{cur}][sf]overlay=0:0:enable='{'+'.join(btw(a, b) for a, b in ns)}'[o0]"); cur = 'o0'
             sp = [c for c in G['cards'] if c['id'] == 'speaker' and ov(c['from'], c['to'], S, nf)]
             for c in sp:  # титр поверх полноэкранной камеры
