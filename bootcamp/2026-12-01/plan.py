@@ -1,4 +1,4 @@
-# План графики урока 13 (01.12.2026, «Карьерный трек на текущем рынке», Даниил Пилипенко) — время исходника → list.json + gfx.json (nation_base.py)
+# План графики урока 13 (01.12.2026, «Карьерный трек и трансформация профессии разработчика», Даниил Пилипенко) — время исходника → list.json + gfx.json (nation_base.py)
 # Раскладка frame3 (NB_SY=117): экран 1504×846 + колонка справа с живой камерой лектора (avo).
 # Экран Zoom 1760×900: слайд слева (x 18–1421, y 63–808), окно камеры Zoom справа вне слайда (x 1440–1760, y 0–180) —
 # NB_SCROP=1422:800:9:50 вырезает слайд 16:9, окно Zoom в кадр не попадает, плашка «Нэйшн» не нужна.
@@ -7,7 +7,7 @@ import json, base64, re
 import numpy as np
 W = '/home/claude/work/b1201/'
 CH = json.load(open(W + 'chapters_src.json'))
-LECT = 'Даниил Пилипенко'; ORG = 'SymbioWay'; NUM = '13'; ROLE = 'dev'; TOP = 117; TOPIC = 'Карьерный трек на текущем рынке'
+LECT = 'Даниил Пилипенко'; ORG = 'SymbioWay'; NUM = '13'; ROLE = 'dev'; TOP = 117; TOPIC = 'Карьерный трек и трансформация профессии разработчика'
 PHOTO = 'data:image/jpeg;base64,' + base64.b64encode(open(W + 'photo.jpg', 'rb').read()).decode()
 DUR = 3814.4; T0 = 496.6; SHARE = (478.0, 2652.6)
 PARTS = {'Часть 1. Текущее состояние рынка IT': 'Часть 1 · Рынок IT', 'Часть 2. Избыток и дефицит кадров': 'Часть 2 · Избыток и дефицит',
@@ -77,17 +77,17 @@ for a, b in G['noshare']:
     ns += [iv for iv in cur if iv[1] - iv[0] > 6.0]   # короткие (<6 с) окна полноэкранной камеры между репликами участников не ставим — без мигания
 G['noshare'] = ns
 for a, b in _bad + _badV: G['qside'].append([a, b])
-L.append({'out': W + 'gfx/nsbox.png', 'alpha': 1, 'spec': {'type': 'speakerbox', 'top': TOP, 'photo': PHOTO, 'lector': LECT, 'org': ORG, 'role': ROLE, 'num': NUM, 'title': TOPIC}})
+L.append({'out': W + 'gfx/nsbox2.png', 'alpha': 1, 'spec': {'type': 'speakerbox', 'top': TOP, 'photo': PHOTO, 'lector': LECT, 'org': ORG, 'role': ROLE, 'num': NUM, 'title': TOPIC}})
 # окно экрана без демонстрации, не занятое полноэкранной камерой, закрываем карточкой лектора (дополнение noshare до конца урока)
 _scr = []; _p = SHARE[1]
 for a, b in ns + [[DUR + 20, DUR + 20]]:
     if a - _p > 0.3: _scr.append([_p, a])
     _p = b
-for a, b in _scr: card(f'ns{a:.0f}', a - 0.5, b - a + 1.0, None, png='gfx/nsbox.png')   # 0,5 с запаса: проявление идёт поверх полноэкранной камеры лектора
+for a, b in _scr: card(f'ns{a:.0f}', a - 0.5, b - a + 1.0, None, png='gfx/nsbox2.png')   # 0,5 с запаса: проявление идёт поверх полноэкранной камеры лектора
 print('screen-cover', len(_scr), round(sum(b - a for a, b in _scr)), 's; cam-fix', len(_bad), '; noshare-fix', len(_badV))
-L.append({'out': W + 'gfx/end.png', 'spec': {'type': 'end', 'num': NUM, 'topic': TOPIC, 'title': 'До встречи на следующем уроке',
+L.append({'out': W + 'gfx/end2.png', 'spec': {'type': 'end', 'num': NUM, 'topic': TOPIC, 'title': 'До встречи на следующем уроке',
           'text': 'Домашнего задания на этом уроке не было. Текстовая версия урока, шпаргалка и файл для нейросети — на странице урока.'}})
-G.update({'intro_mp4': 'gfx/intro.mp4', 'intro': 'gfx/end.png', 'end': 'gfx/end.png'})
+G.update({'intro_mp4': 'gfx/intro2.mp4', 'intro': 'gfx/end2.png', 'end': 'gfx/end2.png'})
 json.dump(L, open(W + 'list.json', 'w'), ensure_ascii=False)
 json.dump(G, open(W + 'gfx.json', 'w'), ensure_ascii=False, indent=1)
 print(len(L), 'кадров;', len(G['cards']), 'плашек;', len(G['qside']), 'вопросов; noshare', [[round(a,1), round(b,1)] for a, b in G['noshare']])

@@ -212,84 +212,84 @@
    "id": "ns2669",
    "from": 2668.8,
    "to": 2736.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns2788",
    "from": 2787.8,
    "to": 2800.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns2838",
    "from": 2837.8,
    "to": 2843.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns2937",
    "from": 2936.8,
    "to": 2991.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns3033",
    "from": 3032.8,
    "to": 3071.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns3089",
    "from": 3088.8,
    "to": 3118.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns3186",
    "from": 3185.8,
    "to": 3191.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns3204",
    "from": 3203.8,
    "to": 3361.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns3389",
    "from": 3388.8,
    "to": 3433.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns3468",
    "from": 3467.8,
    "to": 3480.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns3603",
    "from": 3602.8,
    "to": 3626.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   },
   {
    "id": "ns3713",
    "from": 3712.8,
    "to": 3763.2,
-   "png": "gfx/nsbox.png",
+   "png": "gfx/nsbox2.png",
    "kind": "overlay"
   }
  ],
@@ -518,7 +518,7 @@
   ]
  ],
  "qside_png": "gfx/qside2.png",
- "intro_mp4": "gfx/intro.mp4",
- "intro": "gfx/end.png",
- "end": "gfx/end.png"
+ "intro_mp4": "gfx/intro2.mp4",
+ "intro": "gfx/end2.png",
+ "end": "gfx/end2.png"
 }
