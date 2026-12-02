@@ -44,7 +44,7 @@ const LAY={
       links:[['per','boot'],['per',0],['per',1],['boot',1],['boot',2],[0,3],[1,4],[2,5]]}};
 window.setup=function(s){
   const V=LAY[s.v||'tri'];
-  $('.num').textContent=s.num;$('h1').innerHTML=s.title.map(t=>`<span>${t}</span>`).join('');
+  $('.num').textContent=s.num;$('h1').innerHTML=s.title.map(t=>`<span>${t}</span>`).join('');if(s.tsize)$('h1').style.fontSize=s.tsize+'px';
   $('.per img').src=s.photo;$('.per b').textContent=s.lector;$('.per small').textContent=s.org||'';
   $('.boot b').innerHTML=s.boot||'AI<br>Bootcamp';$('.boot span').textContent=s.flow||'3 поток';$('.boot .cap small').textContent=s.date||'';
   const N={per:$('.per'),boot:$('.boot')};for(const k in N){N[k].style.left=V[k][0]+'px';N[k].style.top=V[k][1]+'px'}
