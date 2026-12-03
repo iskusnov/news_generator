@@ -1,0 +1,94 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 58.0,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 5637.32,
+   "src_out": 5643.96,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0
+  },
+  {
+   "src_in": 5647.92,
+   "src_out": 5650.8,
+   "rec": 6.64,
+   "tag": "hook",
+   "scale": 1.12
+  },
+  {
+   "src_in": 5543.8,
+   "src_out": 5546.2,
+   "rec": 9.52,
+   "tag": "main",
+   "scale": 1.0
+  },
+  {
+   "src_in": 5546.72,
+   "src_out": 5550.52,
+   "rec": 11.92,
+   "tag": "main",
+   "scale": 1.12
+  },
+  {
+   "src_in": 5551.64,
+   "src_out": 5556.96,
+   "rec": 15.72,
+   "tag": "main",
+   "scale": 1.0
+  },
+  {
+   "src_in": 5578.72,
+   "src_out": 5593.04,
+   "rec": 21.04,
+   "tag": "main",
+   "scale": 1.12
+  },
+  {
+   "src_in": 5593.4,
+   "src_out": 5597.88,
+   "rec": 35.36,
+   "tag": "main",
+   "scale": 1.0
+  },
+  {
+   "src_in": 5598.12,
+   "src_out": 5603.32,
+   "rec": 39.84,
+   "tag": "main",
+   "scale": 1.12
+  },
+  {
+   "src_in": 5603.68,
+   "src_out": 5605.84,
+   "rec": 45.04,
+   "tag": "main",
+   "scale": 1.12
+  },
+  {
+   "src_in": 5606.56,
+   "src_out": 5610.2,
+   "rec": 47.2,
+   "tag": "main",
+   "scale": 1.0
+  },
+  {
+   "src_in": 5651.04,
+   "src_out": 5654.24,
+   "rec": 50.84,
+   "tag": "main",
+   "scale": 1.12
+  },
+  {
+   "src_in": 5654.72,
+   "src_out": 5658.68,
+   "rec": 54.04,
+   "tag": "main",
+   "scale": 1.0
+  }
+ ],
+ "covers": []
+}
