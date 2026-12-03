@@ -4,7 +4,7 @@ cd /home/claude/work/b1020/shorts; mkdir -p mac
 I=/Users/anton/PokaTySpal/in/b1020; J=/Users/anton/PokaTySpal/jobs/b1020/shorts; O=/Users/anton/PokaTySpal/out/b1020/shorts
 for s in $(python3 -c "import json;print(' '.join(p['id'] for p in json.load(open('planf.json'))))"); do
   LESSON=1 MOTION=1 CAMY=260 BGC=0xF6F5F1 CAM=$I/cam.mp4 AUD=$I/GMT20261020-153944_Recording.m4a \
-  python3 /home/claude/news_generator/pipeline/vertical_render.py $s.edl.json $s.spec.json $I/orig.mp4 $J/ovm_$s.webm $J $O/b1020_$s.mp4 > mac/rm_$s.sh
+  python3 /home/claude/news_generator/pipeline/vertical_render.py $s.edl.json $s.spec.json $I/cam.mp4 $J/ovm_$s.webm $J $O/b1020_$s.mp4 > mac/rm_$s.sh
 done
 IDS=$(python3 -c "import json;print(' '.join(p['id'] for p in json.load(open('planf.json'))))")
 cat > mac/job_base.sh <<EOS
