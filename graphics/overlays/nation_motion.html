@@ -150,8 +150,8 @@ html,body{font-family:var(--sans)}
 .pill{background:var(--ink);color:var(--paper);border-radius:6px;font-weight:700}
 .title{top:40px;right:340px;height:200px;align-items:flex-start;font-size:56px;letter-spacing:-.045em;line-height:1.04}.title b{color:var(--ink);box-shadow:inset 0 -.12em 0 var(--ink)}
 .fr .br{display:none}
-.nm{left:0;bottom:0;border-left:8px solid var(--dev);border-radius:0 10px 0 0;box-shadow:none;display:block;padding:14px 26px 14px 20px;font-size:36px;line-height:1.1;letter-spacing:-.02em}
-.nm small{display:block;margin:6px 0 0;font-size:22px;letter-spacing:.06em;color:var(--muted)}
+.nm{left:0;bottom:0;border-left:6px solid var(--dev);border-radius:0 8px 0 0;box-shadow:none;display:block;padding:8px 18px 7px 14px;font-size:27px;line-height:1.05;letter-spacing:-.02em} /* 03.12: меньше и ниже — не закрывает подбородок */
+.nm small{display:block;margin:3px 0 0;font-size:15px;letter-spacing:.06em;color:var(--muted)}
 .cover span{color:var(--muted)}
 .pn{background:var(--paper)}.bgd{display:none}
 .pg{background:var(--ink);height:4px}
@@ -193,6 +193,7 @@ html,body{font-family:var(--sans)}
 .hk .kick{margin-top:48px;font-family:var(--mono);font-size:30px;letter-spacing:.06em;text-transform:uppercase;color:var(--a5)}
 .wm b{font-family:var(--sans);font-weight:800;letter-spacing:-.01em}
 .end .ysq{position:absolute;right:90px;bottom:240px;width:200px;height:144px;border-radius:16px;background:var(--a5)}
+.end .ysq{display:none} /* 03.12: жёлтый прямоугольник на финальном экране убран (Антон) */
 
 /* ===== 29.11: слайд урока вместо камеры, фото лектора, концовка отдельным слоем (p.photo, p.dirCls, p.noEnd, p.endOnly) ===== */
 .top .pill.pm{background:#E0497A;color:#fff}
@@ -344,7 +345,10 @@ window.setup=function(p){
   if(p.scenes){st.classList.add('motion');const pn=st.querySelector('.pn');
     const S=[...p.scenes].sort((a,b)=>a.at-b.at);S.forEach((sc,i)=>{if(S[i+1])sc.out=Math.max(sc.out,S[i+1].at)}); // без пустой панели между сценами
     const bg=document.createElement('div');bg.className='bgd';pn.appendChild(bg);TL.fromTo(bg,{x:0,y:0},{x:160,y:120,duration:p.dur,ease:'none'},0);
-    S.forEach(sc=>{SC[sc.kind](sc,pn,TL);
+    S.forEach(sc=>{ // 03.12: панель не пустая — первый элемент сцены виден сразу со старта сцены (остальные — под слова)
+      const els=[].concat(sc.lines||[],sc.items||[],sc.actors||[],sc.msgs||[],sc.nodes||[]).filter(e=>e&&e.at!=null);
+      if(els.length){const f=els.reduce((a,b)=>b.at<a.at?b:a);if(f.at>sc.at+.15)f.at=sc.at+.05}
+      SC[sc.kind](sc,pn,TL);
       const sel=sc.kind=='nodes'?'.nd .bx':sc.kind=='vector'?'.pt':sc.kind=='steps'?'.it .bx':null;
       if(sel)bob(TL,[...pn.lastElementChild.matches('.wp')?pn.children[pn.children.length-2].querySelectorAll(sel):pn.lastElementChild.querySelectorAll(sel)],sc.at+.6,sc.out,sc.kind=='vector'?8:6)});
     const pg=document.createElement('div');pg.className='pg';pn.appendChild(pg);
