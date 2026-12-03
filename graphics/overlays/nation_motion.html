@@ -348,7 +348,7 @@ window.setup=function(p){
       const sel=sc.kind=='nodes'?'.nd .bx':sc.kind=='vector'?'.pt':sc.kind=='steps'?'.it .bx':null;
       if(sel)bob(TL,[...pn.lastElementChild.matches('.wp')?pn.children[pn.children.length-2].querySelectorAll(sel):pn.lastElementChild.querySelectorAll(sel)],sc.at+.6,sc.out,sc.kind=='vector'?8:6)});
     const pg=document.createElement('div');pg.className='pg';pn.appendChild(pg);
-    S.forEach(sc=>TL.fromTo(pg,{scaleX:0},{scaleX:1,duration:Math.max(.3,sc.out-sc.at),ease:'none',immediateRender:false},sc.at));}
+    TL.fromTo(pg,{scaleX:0},{scaleX:1,duration:p.dur,ease:'none'},0);} // 03.12: прогресс один раз на весь ролик (0→100 % за dur), без сброса на сценах
   const E=st.querySelector('.end');if(p.noEnd)E.remove();
   if(!p.noEnd)TL.set(E,{opacity:0},0).fromTo(E,{opacity:0,y:60},{opacity:1,y:0,duration:.45,ease:'power3.out'},p.dur-p.endDur)
     .from(E.querySelectorAll('.nb,.slog,.ln2,.site,.ysq'),{y:30,opacity:0,duration:.45,stagger:.1,ease:'power3.out'},p.dur-p.endDur+.15);
