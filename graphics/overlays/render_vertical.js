@@ -4,7 +4,7 @@ const [,,specFile,outDir,flag]=process.argv;const preview=flag==='--preview';con
 const only=process.env.ONLY?process.env.ONLY.split(','):null;
 (async()=>{
   const specs=JSON.parse(fs.readFileSync(specFile,'utf8')).filter(s=>!only||only.includes(s.id));
-  const b=await chromium.launch();
+  const b=await chromium.launch({executablePath:process.env.HYPERFRAMES_BROWSER_PATH||undefined});
   const pg=await b.newPage({viewport:(process.env.TPL?{width:1080,height:1920}:{width:1920,height:1080}),deviceScaleFactor:preview?0.5:(process.env.TPL?1:2)});
   await pg.goto('file://'+path.resolve(__dirname,''+(process.env.TPL||'template.html')+''));
   await pg.evaluate(()=>document.fonts.ready.then(()=>1));

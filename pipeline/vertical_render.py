@@ -9,6 +9,7 @@ vertical_render.py <edl.json> <spec.json> <исходник> <оверлей .we
 ENDOV=<webm> — концовка отдельным слоем (последние endDur с). Кусок с e["img"] — в окне камеры картинка (слайд PDF).
 LESSON=1 — урок буткемпа (Zoom): <исходник> = запись экрана 1920×1080, CAM = камера лектора (avo), AUD = звук .m4a; кадр —
     бумажный фон, камера 1080×608 (y CAMY=280), слайд 1080×608 (y 904) — под шаблон graphics/overlays/bootcamp_short.html;
+    CAMCROP / SCRCROP=w:h:x:y — кроп камеры / экрана (scr=1) до масштаба в окно 1080×608 (запись Zoom без avo: 13.10 — 2782×1322, один файл и для лектора, и для слайдов).
     MOTION=1 — без слайда: низ кадра занимает моушн-графика оверлея (сцены spec.extras, шаблон bootcamp_short.html).
 Сценарий можно запускать частями: `bash render.sh 1`, `bash render.sh 2`, `bash render.sh 3` (каждая часть < 180 с).
 """
@@ -43,7 +44,9 @@ for i, e in enumerate(E['edl']):
     if LESSON:
         cw, ch = int(1080 / k) // 2 * 2, int(608 / k) // 2 * 2  # «панч» камеры ×scale из edl (чередуется на склейках)
         st_ = f',setpts=PTS/{sp}' if sp != 1.0 else ''; at_ = f'atempo={sp},' if sp != 1.0 else ''
-        cam = f'[{0 if e.get("scr") else 1}:v]scale=1080:608,crop={cw}:{ch}:{(1080 - cw) // 2}:{int((608 - ch) * 0.3)},scale=1080:608,setsar=1{st_},fps=25[c];'
+        pre = os.environ.get('SCRCROP' if e.get('scr') else 'CAMCROP')  # исходник не 16:9 (Zoom 2782×1322 «активный спикер»): сначала вырезать окно лектора / слайд
+        pre = f'crop={pre},' if pre else ''
+        cam = f'[{0 if e.get("scr") else 1}:v]{pre}scale=1080:608,crop={cw}:{ch}:{(1080 - cw) // 2}:{int((608 - ch) * 0.3)},scale=1080:608,setsar=1{st_},fps=25[c];'
         if e.get('img'): cam = f'[1:v]scale=1080:608,setsar=1,fps=25[c];'  # в окне камеры — картинка (страница PDF слайда урока), путь — от папки задания
         elif e.get('camimg'): cam = cam.replace('[1:v]scale=1080:608,', "[1:v]scale=1080:608,zoompan=z='min(zoom+0.0003,1.12)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x608:fps=25,", 1)
         sld = f'[0:v]scale=1080:608,setsar=1{st_},fps=25[s];[a][s]overlay=0:904,format=yuv420p[v];' if not MOTION else '[a]format=yuv420p[v];'

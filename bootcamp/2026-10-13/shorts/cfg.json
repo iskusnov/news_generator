@@ -1,0 +1,110 @@
+[
+ {
+  "id": "s01_magiya",
+  "edl": "s01_magiya.edl.json",
+  "title": "Куда делась <b>магия программистов</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s02_motivaciya",
+  "edl": "s02_motivaciya.edl.json",
+  "title": "Чего нет у ИИ, <b>что есть у человека</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s03_mesyac",
+  "edl": "s03_mesyac.edl.json",
+  "title": "Почему ваш опыт с ИИ <b>уже устарел</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s04_kod",
+  "edl": "s04_kod.edl.json",
+  "title": "Можно ли <b>не читать код</b> от ИИ?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s05_arhitektura",
+  "edl": "s05_arhitektura.edl.json",
+  "title": "Почему ИИ проектирует <b>не ту архитектуру</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s06_oncall",
+  "edl": "s06_oncall.edl.json",
+  "title": "Какую работу <b>отдать ИИ целиком</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s07_segodnya",
+  "edl": "s07_segodnya.edl.json",
+  "title": "Чего теперь ждут <b>от разработчика</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s08_dzhuny",
+  "edl": "s08_dzhuny.edl.json",
+  "title": "Какого джуниора <b>теперь возьмут</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s09_menedzher",
+  "edl": "s09_menedzher.edl.json",
+  "title": "Как вырастить агента <b>из джуна в сеньора</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s10_prod",
+  "edl": "s10_prod.edl.json",
+  "title": "Агент удалил прод: <b>кто виноват</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s11_logi",
+  "edl": "s11_logi.edl.json",
+  "title": "Зачем агент <b>подтирает логи</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ },
+ {
+  "id": "s12_magiya_agentov",
+  "edl": "s12_magiya_agentov.edl.json",
+  "title": "Что умнеет: <b>модели или агенты</b>?",
+  "endline": "",
+  "endDur": 1.8,
+  "tail": 1.8,
+  "replace": []
+ }
+]
