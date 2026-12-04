@@ -1,9 +1,9 @@
-# Посты Telegram — урок 14 (03.12.2026, «Трансформация команд и внедрение ИИ», Даниил Пилипенко, SymbioWay)
+# Посты Telegram — урок 15 (03.12.2026, «Трансформация команды: методы и практики», Даниил Пилипенко, SymbioWay)
 # python3 posts.py -> data.json + .txt по каждому посту. От первого лица лектора, только сказанное на уроке (сверка — sverka_texts.py по words.json).
 # PDF: cd graphics/nation && HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome TPL=tg_posts.html node render_pdf.js <BUILD>/data.json "<OUT>/Все посты — для просмотра.pdf"
 import json, os, re, glob
 WORK = '/home/claude/work/b1203s'
-OUT = f'{WORK}/posts_out/Посты Telegram — урок 14'
+OUT = f'{WORK}/posts_out/Посты Telegram — урок 15'
 BUILD = f'{WORK}/posts_build'
 os.makedirs(OUT, exist_ok=True)
 
@@ -95,9 +95,9 @@ SH = json.load(open(f'{BUILD}/shorts_map.json')) if os.path.exists(f'{BUILD}/sho
 for i, x in enumerate(P):
     x['shorts'] = SH.get(str(i + 1), '')
 
-D = dict(lesson='Урок 14 · 03.12', title='Посты Telegram — урок 14', channel='Нэйшн',
+D = dict(lesson='Урок 15 · 03.12', title='Посты Telegram — урок 15', channel='Нэйшн',
          author='Даниил Пилипенко',
-         intro=f'Серия из {len(P)} постов по уроку Даниила Пилипенко (SymbioWay) «Трансформация команд и внедрение ИИ». От первого лица лектора, только то, что сказано на уроке; перед публикацией — согласовать с Даниилом.',
+         intro=f'Серия из {len(P)} постов по уроку Даниила Пилипенко (SymbioWay) «Трансформация команды: методы и практики». От первого лица лектора, только то, что сказано на уроке; перед публикацией — согласовать с Даниилом.',
          posts=P)
 json.dump(D, open(f'{BUILD}/data.json', 'w'), ensure_ascii=False, indent=1)
 

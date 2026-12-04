@@ -1,4 +1,4 @@
-# Субтитры и база спек шортсов урока 14 (03.12, «Трансформация команд и внедрение ИИ»): reels.py → слова только из запланированных фраз (SHORTS.md шаг 4).
+# Субтитры и база спек шортсов урока 15 (03.12, «Трансформация команды: методы и практики»): reels.py → слова только из запланированных фраз (SHORTS.md шаг 4).
 import json, re, sys, subprocess
 sys.path.insert(0, '/home/claude/work/b1203s/shorts'); from wtools import W
 PL = {p['id']: p for p in json.load(open('planf.json'))}

@@ -1,5 +1,5 @@
 #!/bin/bash
-# сценарии рендера на Mac (vertical_render.py): урок 14 (03.12), камера лектора — Zoom avo 1280×720 на всю ширину окна 1080×608 (лёгкое шумоподавление/резкость),
+# сценарии рендера на Mac (vertical_render.py): урок 15 (03.12), камера лектора — Zoom avo 1280×720 на всю ширину окна 1080×608 (лёгкое шумоподавление/резкость),
 # моушн-оверлей; имена выхода b1203s_* → куски в ~/vrtmp/b1203s_*. Слайдов/экрана в кадре нет (scr не используется).
 cd /home/claude/work/b1203s/shorts; mkdir -p mac
 I=/Users/anton/PokaTySpal/in/b1203s; J=/Users/anton/PokaTySpal/jobs/b1203s/shorts; O=/Users/anton/PokaTySpal/out/b1203s/shorts
@@ -13,7 +13,7 @@ done
 ALL=$(python3 -c "import json;print(' '.join(p['id'] for p in json.load(open('planf.json'))))")
 cat > mac/job.sh <<EOS
 #!/bin/bash
-# шортсы урока 14 (03.12): шаги 1–3 (куски, склейка, оверлей+звук). ONLY="id ..." — выборочно
+# шортсы урока 15 (03.12): шаги 1–3 (куски, склейка, оверлей+звук). ONLY="id ..." — выборочно
 caffeinate -dimsu -w \$\$ &
 export PATH=/opt/homebrew/bin:\$PATH
 mkdir -p $O; cd $J

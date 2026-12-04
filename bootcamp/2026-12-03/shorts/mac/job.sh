@@ -1,5 +1,5 @@
 #!/bin/bash
-# шортсы урока 14 (03.12): шаги 1–3 (куски, склейка, оверлей+звук). ONLY="id ..." — выборочно
+# шортсы урока 15 (03.12): шаги 1–3 (куски, склейка, оверлей+звук). ONLY="id ..." — выборочно
 caffeinate -dimsu -w $$ &
 export PATH=/opt/homebrew/bin:$PATH
 mkdir -p /Users/anton/PokaTySpal/out/b1203s/shorts; cd /Users/anton/PokaTySpal/jobs/b1203s/shorts
