@@ -70,6 +70,9 @@ def base(edl_p, g_p, SCR, CAM, AUD, JD):
         co = [x for x in G.get('camoff', []) if ov(x[0], x[1], S, nf)]   # лектор выключил камеру — его фото вместо чёрной плитки Zoom
         if co:
             ic = img(G['camoff_png']); fc.append(f"[{cur}][{ic}:v]overlay=0:0:enable='{'+'.join(btw(a, b) for a, b in co)}'[l2c]"); cur = 'l2c'
+        cdm = [x for x in G.get('camdemo', []) if ov(x[0], x[1], S, nf)]   # 08.12: в демонстрации есть Zoom-окошко лектора — вместо большой камеры плашка «Демонстрация»
+        if cdm:
+            idm = img(G['camdemo_png']); fc.append(f"[{cur}][{idm}:v]overlay=0:0:enable='{'+'.join(btw(a, b) for a, b in cdm)}'[l2d]"); cur = 'l2d'
         if G.get('roletop'):
             ir = img(G['roletop']); fc.append(f'[{cur}][{ir}:v]overlay=0:0[l3]'); cur = 'l3'
         if G.get('zoom_plate'):   # окно Zoom в углу демонстрации (урок 12.11); если окна нет — не ставим

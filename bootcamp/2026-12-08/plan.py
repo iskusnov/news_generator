@@ -1,4 +1,4 @@
-# План графики урока 15 (08.12.2026, практикум Pi Agent Engineering, Николай Барышников) — время исходника → list.json + gfx.json (nation_base.py)
+# План графики урока 15 (08.12.2026, «Landscape инструментов AI native разработчика» по анонсу; первая версия — «16 · Практикум: Pi Agent Engineering», Николай Барышников) — время исходника → list.json + gfx.json (nation_base.py)
 # Раскладка frame3 (NB_SY=117): экран 1504×846 + колонка справа с живой камерой лектора (avo).
 # Экран Zoom 2560×1440 (16:9, без кропа): рабочий стол лектора целиком. Демонстрации идут кусками (лектор, потом участники),
 # между ними Zoom пишет на экран активного спикера: камеру лектора (→ полноэкранная камера, noshare) или плитку участника с именем
@@ -10,7 +10,7 @@ import json, base64, bisect
 import numpy as np
 W = '/home/claude/work/b1208/'
 CH = json.load(open(W + 'chapters_src.json'))
-LECT = 'Николай Барышников'; ORG = 'AI-архитектор · ex-Yandex Cloud'; NUM = '16'; ROLE = 'dev'; TOP = 117
+LECT = 'Николай Барышников'; ORG = 'AI-архитектор · ex-Yandex Cloud'; NUM = '15'; ROLE = 'dev'; TOP = 117
 TOPIC = 'Landscape инструментов AI native разработчика'
 PHOTO = 'data:image/jpeg;base64,' + base64.b64encode(open(W + 'photo.jpg', 'rb').read()).decode()
 T0 = 1379.8; DUR = 9321.8
@@ -77,8 +77,8 @@ G['noshare'] = [[round(a, 1), round(b, 1)] for a, b in NS]
 NOSH = sub([[T0 - 5, DUR + 20]], SHARE)
 BOX = [iv for iv in sub(NOSH, NS) if iv[1] - iv[0] > 0.3]
 ZOOMWIN = [[6288.5, 6387.0]]   # лектор показывал окно Zoom с галереей участников
-L.append({'out': W + 'gfx/nsbox.png', 'alpha': 1, 'spec': {'type': 'speakerbox', 'top': TOP, 'photo': PHOTO, 'lector': LECT, 'org': ORG, 'role': ROLE, 'num': NUM, 'title': TOPIC}})
-for a, b in merge(BOX + ZOOMWIN, gap=0.2): G['slides'].append([round(a, 2), round(b, 2), 'gfx/nsbox.png'])
+L.append({'out': W + 'gfx/nsbox2.png', 'alpha': 1, 'spec': {'type': 'speakerbox', 'top': TOP, 'photo': PHOTO, 'lector': LECT, 'org': ORG, 'role': ROLE, 'num': NUM, 'title': TOPIC}})
+for a, b in merge(BOX + ZOOMWIN, gap=0.2): G['slides'].append([round(a, 2), round(b, 2), 'gfx/nsbox2.png'])
 
 # --- плашки поверх имён в демонстрации
 P = json.load(open(W + 'panel.json'))
@@ -118,6 +118,13 @@ camoff = [iv for iv in runs([t for t in dark if not inn(t + 0.5, part)], gap=3, 
 qdark = [iv for iv in runs([t for t in dark if inn(t + 0.5, part) or not inn(t + 0.5, lect)], gap=3, pad=0.6)]
 G['qside'] = [[round(a, 2), round(b, 2)] for a, b in merge(part + qdark, gap=0.5)]
 G['camoff'] = [[round(a, 2), round(b, 2)] for a, b in sub(camoff, G['qside'])]
+
+# --- 08.12 (перемонтаж): в демонстрации видно Zoom-окошко камеры лектора (правый верхний угол экрана) — «двойной Николай».
+# Детект по прокси 1 к/с (camdemo_raw.json): шаблон окошка (NCC > 0,45) или NCC угла с кадром avo > 0,6; в демонстрации лектора — ещё
+# тёмная плитка его выключенной камеры; дырки < 2 с закрыты, отрезки < 2 с выброшены. Там большая камера колонки → плашка «Демонстрация».
+G['camdemo'] = [[float(a), float(b)] for a, b in json.load(open(W + 'camdemo_raw.json'))]
+L.append({'out': W + 'gfx/camdemo.png', 'alpha': 1, 'spec': {'type': 'camdemo', 'top': TOP, 'role': ROLE}})
+G['camdemo_png'] = 'gfx/camdemo.png'
 
 # --- шторки частей
 PT = {}
