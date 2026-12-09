@@ -1,4 +1,4 @@
-# План графики урока 16 (08.12.2026, практикум Pi Agent Engineering, Николай Барышников) — время исходника → list.json + gfx.json (nation_base.py)
+# План графики урока 15 (08.12.2026, практикум Pi Agent Engineering, Николай Барышников) — время исходника → list.json + gfx.json (nation_base.py)
 # Раскладка frame3 (NB_SY=117): экран 1504×846 + колонка справа с живой камерой лектора (avo).
 # Экран Zoom 2560×1440 (16:9, без кропа): рабочий стол лектора целиком. Демонстрации идут кусками (лектор, потом участники),
 # между ними Zoom пишет на экран активного спикера: камеру лектора (→ полноэкранная камера, noshare) или плитку участника с именем
@@ -11,7 +11,7 @@ import numpy as np
 W = '/home/claude/work/b1208/'
 CH = json.load(open(W + 'chapters_src.json'))
 LECT = 'Николай Барышников'; ORG = 'AI-архитектор · ex-Yandex Cloud'; NUM = '16'; ROLE = 'dev'; TOP = 117
-TOPIC = 'Практикум: Pi Agent Engineering'
+TOPIC = 'Landscape инструментов AI native разработчика'
 PHOTO = 'data:image/jpeg;base64,' + base64.b64encode(open(W + 'photo.jpg', 'rb').read()).decode()
 T0 = 1379.8; DUR = 9321.8
 PSHORT = ['Новый формат: кукбук', 'Карта стека Pi', 'Модели: где взять и запустить', 'Роутинг и Pi как harness', 'Как выбрать модель', 'Langfuse и MCP']

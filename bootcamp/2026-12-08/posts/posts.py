@@ -1,9 +1,9 @@
-# Посты Telegram — урок 16 (08.12.2026, практикум: Pi-агент, локальные модели, роутинг, Langfuse; Николай Барышников, ex-Yandex Cloud)
+# Посты Telegram — урок 15 (08.12.2026, практикум: Pi-агент, локальные модели, роутинг, Langfuse; Николай Барышников, ex-Yandex Cloud)
 # python3 posts.py -> data.json + .txt по каждому посту. От первого лица лектора, только сказанное на уроке (сверка — sverka_texts.py по words.json и чату урока).
 # PDF: cd graphics/nation && HYPERFRAMES_BROWSER_PATH=/usr/bin/google-chrome TPL=tg_posts.html node render_pdf.js <BUILD>/data.json "<OUT>/Все посты — для просмотра.pdf"
 import json, os, re, glob
 WORK = '/home/claude/work/b1208s'
-OUT = f'{WORK}/posts_out/Посты Telegram — урок 16'
+OUT = f'{WORK}/posts_out/Посты Telegram — урок 15'
 BUILD = f'{WORK}/posts_build'
 os.makedirs(OUT, exist_ok=True); os.makedirs(BUILD, exist_ok=True)
 
@@ -81,7 +81,7 @@ SH = json.load(open(f'{BUILD}/shorts_map.json')) if os.path.exists(f'{BUILD}/sho
 for i, x in enumerate(P):
     x['shorts'] = SH.get(str(i + 1), '')
 
-D = dict(lesson='Урок 16 · 08.12', title='Посты Telegram — урок 16', channel='Нэйшн',
+D = dict(lesson='Урок 15 · 08.12', title='Посты Telegram — урок 15', channel='Нэйшн',
          author='Николай Барышников',
          intro=f'Серия из {len(P)} постов по уроку Николая Барышникова (ex-Yandex Cloud) — практикум: Pi-агент, локальные модели, роутинг, Langfuse. От первого лица лектора, только то, что сказано на уроке; команды — из чата урока. Перед публикацией — согласовать с Николаем.',
          posts=P)

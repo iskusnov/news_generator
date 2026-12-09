@@ -1,4 +1,4 @@
-# Субтитры и база спек шортсов урока 16 (08.12, практикум: Pi-агент, локальные модели, роутинг): reels.py → слова только из запланированных фраз (SHORTS.md шаг 4).
+# Субтитры и база спек шортсов урока 15 (08.12, практикум: Pi-агент, локальные модели, роутинг): reels.py → слова только из запланированных фраз (SHORTS.md шаг 4).
 import json, re, sys, subprocess
 sys.path.insert(0, '/home/claude/work/b1208s/shorts'); from wtools import W
 PL = {p['id']: p for p in json.load(open('planf.json'))}
