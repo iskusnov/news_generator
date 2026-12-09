@@ -110,6 +110,10 @@ end:s=>`<div class="ink"></div>
 <div style="margin-top:40px;font-size:32px;color:#C9CBD0;width:1200px;line-height:1.4">${esc(s.text)}</div></div>
 <div style="position:absolute;right:144px;bottom:120px;width:200px;height:144px;border-radius:16px;background:var(--yel)"></div>
 <div class="foot" style="color:var(--paper)"><b>Нэйшн</b><span class="dash" style="border-color:var(--paper)"></span><span>Технари новой формации</span></div>`,
+// plate (урок 08.12): плашка поверх окна Zoom / имени участника в демонстрации — в координатах кадра; dark — тёмная
+plate:s=>`<div style="position:absolute;left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px;border-radius:${s.r??8}px;background:${s.dark?'#26282E':(s.bg||'#FFFFFF')};display:flex;align-items:center;justify-content:center;font-family:'Onest',sans-serif">${s.text===false?'':`<b style="font-weight:800;font-size:${s.fs||Math.min(34,Math.round(s.h*0.36))}px;letter-spacing:-.04em;color:${s.dark?'#F4F1EA':'#15161A'}">Нэйшн</b>`}</div>`,
+// camph (урок 08.12): лектор выключил камеру — его фото в окне камеры колонки frame3
+camph:s=>{const y=s.top||117;return `<div style="position:absolute;left:1568px;top:${y}px;width:320px;height:320px;border-radius:8px;overflow:hidden;background:#26282E"><img src="${s.photo}" style="width:100%;height:100%;object-fit:cover"><i style="position:absolute;left:0;bottom:0;width:48px;height:48px;background:${R[s.role]}"></i></div>`},
 question:s=>`<div class="paper"></div>
 <div style="position:absolute;left:144px;top:120px;display:flex;gap:16px;align-items:center" class="mono"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#15161A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>${esc(s.src)}</div>
 <div style="position:absolute;left:144px;top:270px">${s.photo?person(s.photo,s.role,240):`<div style="width:240px;height:240px;border-radius:8px;background:var(--warm);display:grid;place-items:center;font-weight:800;font-size:84px;color:var(--mut)">${esc(s.initials)}</div>`}</div>
