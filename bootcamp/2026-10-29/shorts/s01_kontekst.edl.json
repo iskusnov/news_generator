@@ -1,0 +1,31 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 48.06,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 638.98,
+   "src_out": 644.92,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0
+  },
+  {
+   "src_in": 609.56,
+   "src_out": 644.92,
+   "rec": 5.94,
+   "tag": "main",
+   "scale": 1.12
+  },
+  {
+   "src_in": 679.2,
+   "src_out": 685.96,
+   "rec": 41.3,
+   "tag": "main",
+   "scale": 1.12
+  }
+ ],
+ "covers": []
+}
