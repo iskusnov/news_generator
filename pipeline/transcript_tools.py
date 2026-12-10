@@ -189,8 +189,55 @@ def cmd_words(words_path, vtt_path, out_path, names_path=None, gap=1.6, max_word
     print(len(paras), "абзацев;", collections.Counter(p["sp"] for p in paras).most_common(), file=sys.stderr)
 
 
+def cmd_wordstxt(words_path, zoom_txt, out_path, names_path=None, gap=1.6, max_words=140):
+    """Как words, но спикеры — из txt-расшифровки Zoom без таймкодов («Имя: текст»):
+    слова Whisper выравниваются с текстом Zoom (difflib), спикер предложения — большинством голосов его слов."""
+    names = json.load(open(names_path, encoding="utf-8")) if names_path else {}
+    Z, ZS = [], []
+    for l in open(zoom_txt, encoding="utf-8"):
+        m = re.match(r"^([^:]{1,60}): (.*)", l)
+        if not m: continue
+        spk = names.get(m[1], m[1])
+        for w in m[2].split():
+            k = key(w)
+            if k: Z.append(k); ZS.append(spk)
+    W = [w for w in json.load(open(words_path, encoding="utf-8"))["words"] if w["word"].strip()]
+    C, CI = [], []
+    for i, w in enumerate(W):
+        k = key(w["word"])
+        if k: C.append(k); CI.append(i)
+    pos = align(C, Z)
+    wsp = ["?"] * len(W)
+    for j, i in enumerate(CI): wsp[i] = ZS[min(int(round(pos[j])), len(ZS) - 1)]
+    # предложения: спикер большинством
+    sent, out_sp = [], list(wsp)
+    for i, w in enumerate(W):
+        sent.append(i)
+        if re.search(r"[.!?…]$", w["word"].strip()) or i == len(W) - 1:
+            c = collections.Counter(wsp[x] for x in sent if wsp[x] != "?")
+            s = c.most_common(1)[0][0] if c else "?"
+            for x in sent: out_sp[x] = s
+            sent = []
+    paras, cur = [], None
+    for k, w in enumerate(W):
+        sp = out_sp[k]
+        brk = cur is None or (w["start"] - W[k - 1]["end"] > gap) or (sp != cur["sp"] and sp != "?") or \
+              (len(cur["w"]) >= max_words and re.search(r"[.!?…]$", W[k - 1]["word"].strip()))
+        if brk:
+            cur = {"t": w["start"], "sp": sp if sp != "?" else (cur["sp"] if cur else "?"), "w": []}; paras.append(cur)
+        cur["w"].append(w["word"].strip())
+    out, last = [], None
+    for p in paras:
+        t = int(p["t"]); tc = f"`{t // 3600:02d}:{t % 3600 // 60:02d}:{t % 60:02d}`"
+        lab = f" **{p['sp']}:**" if p["sp"] != last else ""
+        out += [f"{tc}{lab} " + " ".join(p["w"]), ""]; last = p["sp"]
+    open(out_path, "w", encoding="utf-8").write("\n".join(out))
+    print(len(paras), "абзацев;", collections.Counter(p["sp"] for p in paras).most_common(8), file=sys.stderr)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
+    if len(a) in (4, 5) and a[0] == "wordstxt": cmd_wordstxt(*a[1:]); sys.exit()
     if len(a) in (4, 5) and a[0] == "words": cmd_words(*a[1:]); sys.exit()
     if len(a) == 3 and a[0] == "raw": cmd_raw(a[1], a[2])
     elif len(a) == 4 and a[0] == "speakers": cmd_speakers(a[1], a[2], a[3])
