@@ -58,7 +58,7 @@ def base(edl_p, g_p, SCR, CAM, AUD, JD):
         # 01.12: экран Zoom 1760×900 — демонстрация слева, окно камеры справа вне слайда: NB_SCROP (crop w:h:x:y) вырезает
         # слайд 16:9 (окно Zoom в кадр не попадает), NB_NSCROP — область видео активного спикера, когда демонстрации нет
         sc_c = f"crop={os.environ['NB_SCROP']}," if os.environ.get('NB_SCROP') else ''
-        ns_c = f"crop={os.environ['NB_NSCROP']}," if os.environ.get('NB_NSCROP') else ''
+        ns_c = f"crop={os.environ['NB_NSCROP']}," if os.environ.get('NB_NSCROP') and any(ov(x[0], x[1], S, nf) for x in G['noshare']) else ''   # 03.11: только в кусках с камерой на весь кадр (кроп убирает подпись Zoom), остальные куски не перерендериваются
         fc.append(f'[0:v]setpts=PTS-STARTPTS,fps={FPS},split[sf0][sx];[sf0]{ns_c}scale=1920:1080,setsar=1[sf];[sx]{sc_c}scale={SW}:{SH},setsar=1[sc]')
         fc.append(f'[{cur}][sc]overlay={SX}:{SY}[l1]')
         # страницы PDF лектора вместо записи экрана (урок 24.11): G['slides'] = [[src_a, src_b, png_1920x1080_с_слайдом_в_окне_экрана]]

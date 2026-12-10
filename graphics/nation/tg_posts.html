@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <!-- Посты для Telegram-канала к уроку (A4, PDF) — как у урока 27.10: обложка со списком, каждый пост на своей странице карточкой «как в канале».
-     window.DATA = {lesson,title,channel,author,intro,posts:[{h,shorts,lead,b:[["p",text]|["ul",[..]]|["ol",[..]]]}]}; **жирный** в тексте -->
+     window.DATA = {lesson,title,channel,author,intro,posts:[{h,shorts,author?,lead,b:[["p",text]|["ul",[..]]|["ol",[..]]]}]}; **жирный** в тексте -->
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{--paper:#F6F5F1;--ink:#15161A;--yel:#F2CB3A;--line:#D8D6CF;--mut:#5E6168;--fh:'Onest',sans-serif;--fm:'JetBrains Mono',monospace}
@@ -47,6 +47,6 @@ D.posts.forEach((p,i)=>{h+=`<div class="page"><div class="ph"><span class="l"><s
 <div class="card"><div class="ch"><div class="av"><i></i></div><div><b>${e(D.channel)}</b><small>${plain(p).length} знаков</small></div></div>
 <h2>${e(p.h)}</h2><p class="lead"><span>${md(p.lead)}</span></p>
 ${p.b.map(([t,v])=>t==='p'?`<p>${md(v)}</p>`:`<${t}>${v.map(x=>`<li>${md(x)}</li>`).join('')}</${t}>`).join('')}
-<p class="sig">— ${e(D.author)}</p></div></div>`});
+<p class="sig">— ${e(p.author||D.author)}</p></div></div>`});
 document.getElementById('r').innerHTML=h;
 </script></body></html>
