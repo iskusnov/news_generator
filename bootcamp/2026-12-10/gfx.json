@@ -3,162 +3,162 @@
   [
    0,
    342,
-   "gfx/fr_1_1.png"
+   "gfx/fr2_1_1.png"
   ],
   [
    342,
    419,
-   "gfx/fr_1_2.png"
+   "gfx/fr2_1_2.png"
   ],
   [
    419,
    538,
-   "gfx/fr_1_3.png"
+   "gfx/fr2_1_3.png"
   ],
   [
    538,
    732,
-   "gfx/fr_1_4.png"
+   "gfx/fr2_1_4.png"
   ],
   [
    732,
    1121,
-   "gfx/fr_1_5.png"
+   "gfx/fr2_1_5.png"
   ],
   [
    1121,
    1210,
-   "gfx/fr_1_6.png"
+   "gfx/fr2_1_6.png"
   ],
   [
    1210,
    1338,
-   "gfx/fr_2_1.png"
+   "gfx/fr2_2_1.png"
   ],
   [
    1338,
    1657,
-   "gfx/fr_2_2.png"
+   "gfx/fr2_2_2.png"
   ],
   [
    1657,
    1733,
-   "gfx/fr_2_3.png"
+   "gfx/fr2_2_3.png"
   ],
   [
    1733,
    1867,
-   "gfx/fr_2_4.png"
+   "gfx/fr2_2_4.png"
   ],
   [
    1867,
    1942,
-   "gfx/fr_2_5.png"
+   "gfx/fr2_2_5.png"
   ],
   [
    1942,
    2215,
-   "gfx/fr_3_1.png"
+   "gfx/fr2_3_1.png"
   ],
   [
    2215,
    2485,
-   "gfx/fr_3_2.png"
+   "gfx/fr2_3_2.png"
   ],
   [
    2485,
    2726,
-   "gfx/fr_3_3.png"
+   "gfx/fr2_3_3.png"
   ],
   [
    2726,
    3086,
-   "gfx/fr_3_4.png"
+   "gfx/fr2_3_4.png"
   ],
   [
    3086,
    3308,
-   "gfx/fr_3_5.png"
+   "gfx/fr2_3_5.png"
   ],
   [
    3308,
    3675,
-   "gfx/fr_3_6.png"
+   "gfx/fr2_3_6.png"
   ],
   [
    3675,
    3770,
-   "gfx/fr_3_7.png"
+   "gfx/fr2_3_7.png"
   ],
   [
    3770,
    4123,
-   "gfx/fr_4_1.png"
+   "gfx/fr2_4_1.png"
   ],
   [
    4123,
    4344,
-   "gfx/fr_4_2.png"
+   "gfx/fr2_4_2.png"
   ],
   [
    4344,
    4538,
-   "gfx/fr_4_3.png"
+   "gfx/fr2_4_3.png"
   ],
   [
    4538,
    4847,
-   "gfx/fr_4_4.png"
+   "gfx/fr2_4_4.png"
   ],
   [
    4847,
    4999,
-   "gfx/fr_5_1.png"
+   "gfx/fr2_5_1.png"
   ],
   [
    4999,
    5244,
-   "gfx/fr_5_2.png"
+   "gfx/fr2_5_2.png"
   ],
   [
    5244,
    5614,
-   "gfx/fr_5_3.png"
+   "gfx/fr2_5_3.png"
   ],
   [
    5614,
    5911,
-   "gfx/fr_5_4.png"
+   "gfx/fr2_5_4.png"
   ],
   [
    5911,
    6179,
-   "gfx/fr_5_5.png"
+   "gfx/fr2_5_5.png"
   ],
   [
    6179,
    6356,
-   "gfx/fr_6_1.png"
+   "gfx/fr2_6_1.png"
   ],
   [
    6356,
    6675,
-   "gfx/fr_6_2.png"
+   "gfx/fr2_6_2.png"
   ],
   [
    6675,
    7140,
-   "gfx/fr_6_3.png"
+   "gfx/fr2_6_3.png"
   ],
   [
    7140,
    7341,
-   "gfx/fr_6_4.png"
+   "gfx/fr2_6_4.png"
   ],
   [
    7341,
    7547.57,
-   "gfx/fr_6_5.png"
+   "gfx/fr2_6_5.png"
   ]
  ],
  "cards": [
@@ -488,7 +488,7 @@
   [
    6301.5,
    6317.5,
-   "gfx/nsbox2_m.png"
+   "gfx/nsbox3_m.png"
   ]
  ],
  "nocam": true,

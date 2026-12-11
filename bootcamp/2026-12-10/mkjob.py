@@ -9,13 +9,13 @@ parts=[l for l in L if l.startswith('ok parts/p_')]
 pre=['#!/bin/bash','export PATH=/opt/homebrew/bin:$PATH','ok(){ ffprobe -v error -show_entries format=duration -of csv=p=0 "$1" >/dev/null 2>&1; }','cd '+J]
 open(W+'wA.sh','w').write('\n'.join(pre+[l.replace('parts/tmp.mov','parts/tmpA.mov') for l in parts])+'\necho WA_DONE\n')
 open(W+'wB.sh','w').write('\n'.join(pre+[l.replace('parts/tmp.mov','parts/tmpB.mov') for l in reversed(parts)])+'\necho WB_DONE\n')
-head=['#!/bin/bash','caffeinate -dimsu -w $$ &','export MINFREE=30']+L[1:5]+['JD='+J+'; mkdir -p "$JD/parts"; cd "$JD"','echo "start $(date +%T)"',
+head=['#!/bin/bash','caffeinate -dimsu -w $$ &','export MINFREE=25']+L[1:5]+['JD='+J+'; mkdir -p "$JD/parts"; cd "$JD"','echo "start $(date +%T)"',
  'FREE=$(df -g "$HOME" | awk \'NR==2{print $4}\'); echo "free ${FREE}G"; [ "$FREE" -ge 7 ] || { echo "LOW_DISK ${FREE}G"; exit 9; }',
  'ok cam.mp4 && ok scr1080.mp4 || { echo NO_SRC; exit 5; }',
  'bash wA.sh > wA.log 2>&1 & PA=$!','bash wB.sh > wB.log 2>&1 & PB=$!','wait $PA $PB','echo "workers done $(date +%T)"']
 rest=[l for l in L if l.startswith('for f in') or l.startswith('printf')]
 V='-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p'; A='-c:a pcm_s16le -ar 48000 -ac 2'
-tail=[f'ffmpeg -v error -y -i gfx/intro16.mp4 -f lavfi -t 6.0 -i anullsrc=r=48000:cl=stereo -vf "scale=1920:1080,fps=25,format=yuv420p,fade=t=out:st=5.6:d=0.4" -t 6.0 {V} {A} pre.mov',
+tail=[f'ffmpeg -v error -y -i gfx/intro16b.mp4 -f lavfi -t 6.0 -i anullsrc=r=48000:cl=stereo -vf "scale=1920:1080,fps=25,format=yuv420p,fade=t=out:st=5.6:d=0.4" -t 6.0 {V} {A} pre.mov',
 f'ffmpeg -v error -y -loop 1 -framerate 25 -t 6.0 -i gfx/end2.png -f lavfi -t 6.0 -i anullsrc=r=48000:cl=stereo -vf "format=yuv420p,fade=t=in:d=0.45,fade=t=out:st=5.55:d=0.45" -shortest {V} {A} end.mov',
 '''{ echo "file 'pre.mov'"; sed "s#^file '#file 'parts/#" parts/list.txt; echo "file 'end.mov'"; } > final_list.txt; wc -l final_list.txt''',
 'FREE=$(df -g "$HOME" | awk \'NR==2{print $4}\'); echo "free before final ${FREE}G"; [ "$FREE" -ge 4 ] || { echo "LOW_DISK_FINAL ${FREE}G"; exit 9; }',

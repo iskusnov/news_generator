@@ -14,14 +14,14 @@ PARTS = {c['part']: f"Часть {c['part'][6]} · {PSHORT[int(c['part'][6]) - 1
 L = []; G = {'frames': [], 'cards': [], 'qside': [], 'noshare': [], 'slides': [], 'nocam': True}
 for i, c in enumerate(CH):
     a = 0 if i == 0 else c['t']; b = CH[i + 1]['t'] if i + 1 < len(CH) else DUR + 20
-    f = f'gfx/fr_{c["n"].replace(".", "_")}.png'
+    f = f'gfx/fr2_{c["n"].replace(".", "_")}.png'
     L.append({'out': W + f, 'spec': {'type': 'frame3', 'top': TOP, 'photo': PH, 'lector': LM[0], 'org': LM[1], 'role': ROLE,
               'part': PARTS[c['part']], 'ch': c['n'], 'chTitle': c['title'], 'progress': round(max(0, c['t'] - T0) / (DUR - T0), 3)}})
     G['frames'].append([a, b, f])
 L.append({'out': W + 'gfx/qside.png', 'alpha': 1, 'spec': {'type': 'qside3', 'top': TOP, 'label': 'Из зала', 'sub': 'Участник потока'}})
 G['qside_png'] = 'gfx/qside.png'
-L.append({'out': W + 'gfx/nsbox2_m.png', 'alpha': 1, 'spec': {'type': 'speakerbox', 'top': TOP, 'photo': PH, 'lector': LM[0], 'org': LM[1], 'role': ROLE, 'num': NUM, 'title': TOPIC}})
-for a, b in [[6301.5, 6317.5]]: G['slides'].append([a, b, 'gfx/nsbox2_m.png'])
+L.append({'out': W + 'gfx/nsbox3_m.png', 'alpha': 1, 'spec': {'type': 'speakerbox', 'top': TOP, 'photo': PH, 'lector': LM[0], 'org': LM[1], 'role': ROLE, 'num': NUM, 'title': TOPIC}})
+for a, b in [[6301.5, 6317.5]]: G['slides'].append([a, b, 'gfx/nsbox3_m.png'])
 def ts(s): return sum(float(x) * m for x, m in zip(s.split(':'), (3600, 60, 1)))
 def merge(iv, gap=0.0):
     out = []
