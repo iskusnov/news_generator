@@ -1,5 +1,5 @@
 #!/bin/bash
-# сценарии рендера на Mac (vertical_render.py): урок 17 (10.12). Камер в записи нет: в окне лица — фото Михаила
+# сценарии рендера на Mac (vertical_render.py): урок 16 (10.12). Камер в записи нет: в окне лица — фото Михаила
 # (кадр его камеры из урока 03.11, mike_cam.jpg 1920×1080) с медленным наездом (camimg в edl, CAMIMG); моушн-оверлей; выход b1210s_*.
 cd /home/claude/work/b1210s/shorts; mkdir -p mac
 J=/Users/anton/PokaTySpal/jobs/b1210s/shorts; O=/Users/anton/PokaTySpal/out/b1210s/shorts; B=/Users/anton/PokaTySpal/jobs/b1210

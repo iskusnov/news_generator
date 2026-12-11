@@ -1,9 +1,9 @@
-# Посты Telegram — урок 17 (10.12.2026, «Evals: контроль качества агентов»; Михаил Овчинников, Staff-инженер Google)
+# Посты Telegram — урок 16 (10.12.2026, «Evals: контроль качества агентов»; Михаил Овчинников, Staff-инженер Google)
 # python3 posts.py -> data.json + .txt по каждому посту. От первого лица ведущего, только сказанное на уроке (лекция/транскрипт урока).
 # PDF: cd graphics/nation && TPL=tg_posts.html node render_pdf.js <BUILD>/data.json "<OUT>/Все посты — для просмотра.pdf"
 import json, os, re, glob
 WORK = '/home/claude/work/b1210s'
-OUT = f'{WORK}/posts_out/Посты Telegram — урок 17'
+OUT = f'{WORK}/posts_out/Посты Telegram — урок 16'
 BUILD = f'{WORK}/posts_build'
 os.makedirs(OUT, exist_ok=True); os.makedirs(BUILD, exist_ok=True)
 NB, MO = 'Николай Барышников', 'Михаил Овчинников'
@@ -78,8 +78,8 @@ SH = {1: '01', 3: '03', 4: '04', 5: '05', 6: '06', 7: '07', 8: '08', 9: '09, 10'
 for i, x in enumerate(P, 1):
     x['shorts'] = ('шортс: ' + SH[i]) if i in SH else ''
 
-D = dict(lesson='Урок 17 · 10.12', title='Посты Telegram — урок 17', channel='Нэйшн', author=MO,
-         intro=f'Серия из {len(P)} постов по уроку 17 «Evals: контроль качества агентов» Михаила Овчинникова (Staff-инженер, Google). От первого лица ведущего, только то, что сказано на уроке. Перед публикацией — согласовать с Михаилом.',
+D = dict(lesson='Урок 16 · 10.12', title='Посты Telegram — урок 16', channel='Нэйшн', author=MO,
+         intro=f'Серия из {len(P)} постов по уроку 16 «Evals: контроль качества агентов» Михаила Овчинникова (Staff-инженер, Google). От первого лица ведущего, только то, что сказано на уроке. Перед публикацией — согласовать с Михаилом.',
          posts=P)
 json.dump(D, open(f'{BUILD}/data.json', 'w'), ensure_ascii=False, indent=1)
 for f in glob.glob(OUT + '/Пост *.txt'): os.remove(f)

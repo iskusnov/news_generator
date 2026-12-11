@@ -1,11 +1,11 @@
-# План графики урока 17 (10.12.2026, «Evals: контроль качества агентов»; Михаил Овчинников) — время исходника → list.json (render_list.js) + gfx.json (nation_base.py)
+# План графики урока 16 (10.12.2026, «Evals: контроль качества агентов»; Михаил Овчинников) — время исходника → list.json (render_list.js) + gfx.json (nation_base.py)
 # Камер в записи нет ни у кого (avo — плитка «Mike Freeman» весь урок) → nocam: в колонке фото ведущего (как 17.11).
 # Экран Zoom 2380×1544 = рабочий стол ведущего (IDE): scr1080.mp4 — без строки меню macOS (y 54..1544), по высоте 1080, по бокам поля (1920×1080).
 # Плитка участника с именем (экран не шарился, 6302–6317 с) → карточка ведущего (speakerbox) через G['slides'].
 import json, base64, re
 W = '/home/claude/work/b1210/w/'
 CH = json.load(open(W + 'chapters_src.json'))
-NUM = '17'; ROLE = 'dev'; TOP = 117; TOPIC = 'Evals: контроль качества агентов'
+NUM = '16'; ROLE = 'dev'; TOP = 117; TOPIC = 'Evals: контроль качества агентов'
 LM = ('Михаил Овчинников', 'Staff-инженер, Google')
 PH = 'data:image/jpeg;base64,' + base64.b64encode(open(W + 'photo_m.jpg', 'rb').read()).decode()
 DUR = 7527.57; T0 = 295.7
@@ -20,8 +20,8 @@ for i, c in enumerate(CH):
     G['frames'].append([a, b, f])
 L.append({'out': W + 'gfx/qside.png', 'alpha': 1, 'spec': {'type': 'qside3', 'top': TOP, 'label': 'Из зала', 'sub': 'Участник потока'}})
 G['qside_png'] = 'gfx/qside.png'
-L.append({'out': W + 'gfx/nsbox_m.png', 'alpha': 1, 'spec': {'type': 'speakerbox', 'top': TOP, 'photo': PH, 'lector': LM[0], 'org': LM[1], 'role': ROLE, 'num': NUM, 'title': TOPIC}})
-for a, b in [[6301.5, 6317.5]]: G['slides'].append([a, b, 'gfx/nsbox_m.png'])
+L.append({'out': W + 'gfx/nsbox2_m.png', 'alpha': 1, 'spec': {'type': 'speakerbox', 'top': TOP, 'photo': PH, 'lector': LM[0], 'org': LM[1], 'role': ROLE, 'num': NUM, 'title': TOPIC}})
+for a, b in [[6301.5, 6317.5]]: G['slides'].append([a, b, 'gfx/nsbox2_m.png'])
 def ts(s): return sum(float(x) * m for x, m in zip(s.split(':'), (3600, 60, 1)))
 def merge(iv, gap=0.0):
     out = []
@@ -63,9 +63,9 @@ QUO = [('q_traj', 512.0, 'Инструмент гораздо более низ�
        ('q_tests', 7018.0, 'Как мы делаем тесты для кода, так мы делаем evals для агентов'),
        ('q_start', 7395.0, 'Если у вас 10 скиллов — сделайте для каждого по паре тест-кейсов')]
 for cid, t, text in QUO: card(cid, t, 8, {'type': 'side', 'kind': 'Цитата', 'text': text, 'who': LM[0]})
-L.append({'out': W + 'gfx/end.png', 'spec': {'type': 'end', 'num': NUM, 'topic': TOPIC, 'title': 'До встречи на завершающем занятии',
+L.append({'out': W + 'gfx/end2.png', 'spec': {'type': 'end', 'num': NUM, 'topic': TOPIC, 'title': 'До встречи на завершающем занятии',
           'text': 'Отдельного домашнего задания нет — повторите практику в репозитории evals-practice. Текстовая версия урока, шпаргалка и файл для нейросети — на странице урока.'}})
-G.update({'intro_mp4': 'gfx/intro.mp4', 'intro': 'gfx/end.png', 'end': 'gfx/end.png'})
+G.update({'intro_mp4': 'gfx/intro.mp4', 'intro': 'gfx/end2.png', 'end': 'gfx/end2.png'})
 json.dump(L, open(W + 'list.json', 'w'), ensure_ascii=False)
 json.dump(G, open(W + 'gfx.json', 'w'), ensure_ascii=False, indent=1)
 print(len(L), 'кадров;', len(G['cards']), 'плашек;', len(G['qside']), 'из зала')

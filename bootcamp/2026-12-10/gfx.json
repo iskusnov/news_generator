@@ -488,12 +488,12 @@
   [
    6301.5,
    6317.5,
-   "gfx/nsbox_m.png"
+   "gfx/nsbox2_m.png"
   ]
  ],
  "nocam": true,
  "qside_png": "gfx/qside.png",
  "intro_mp4": "gfx/intro.mp4",
- "intro": "gfx/end.png",
- "end": "gfx/end.png"
+ "intro": "gfx/end2.png",
+ "end": "gfx/end2.png"
 }
