@@ -1,0 +1,45 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 59.44,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 9247.32,
+   "src_out": 9250.24,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0
+  },
+  {
+   "src_in": 9162.08,
+   "src_out": 9171.32,
+   "rec": 2.92,
+   "tag": "main",
+   "scale": 1.12
+  },
+  {
+   "src_in": 9171.96,
+   "src_out": 9173.92,
+   "rec": 12.16,
+   "tag": "main",
+   "scale": 1.0
+  },
+  {
+   "src_in": 9190.36,
+   "src_out": 9206.2,
+   "rec": 14.12,
+   "tag": "main",
+   "scale": 1.0
+  },
+  {
+   "src_in": 9217.84,
+   "src_out": 9247.32,
+   "rec": 29.96,
+   "tag": "main",
+   "scale": 1.12
+  }
+ ],
+ "covers": []
+}
