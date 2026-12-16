@@ -1,0 +1,130 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 55.46,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 8002.06,
+   "src_out": 8009.48,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 7939.64,
+   "src_out": 7940.32,
+   "rec": 7.42,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 7941.56,
+   "src_out": 7943.84,
+   "rec": 8.1,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 7946.92,
+   "src_out": 7953.4,
+   "rec": 10.38,
+   "tag": "main",
+   "scale": 1.12,
+   "camimg": true
+  },
+  {
+   "src_in": 7954.12,
+   "src_out": 7955.6,
+   "rec": 16.86,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 7957.16,
+   "src_out": 7958.04,
+   "rec": 18.34,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 7959.36,
+   "src_out": 7960.12,
+   "rec": 19.22,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 7964.6,
+   "src_out": 7971.68,
+   "rec": 19.98,
+   "tag": "main",
+   "scale": 1.12,
+   "camimg": true
+  },
+  {
+   "src_in": 7991.44,
+   "src_out": 7993.64,
+   "rec": 27.06,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 7994.36,
+   "src_out": 7995.4,
+   "rec": 29.26,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 7997.88,
+   "src_out": 8009.48,
+   "rec": 30.3,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 8010.16,
+   "src_out": 8012.44,
+   "rec": 41.9,
+   "tag": "main",
+   "scale": 1.12,
+   "camimg": true
+  },
+  {
+   "src_in": 8013.56,
+   "src_out": 8015.64,
+   "rec": 44.18,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 8016.36,
+   "src_out": 8017.8,
+   "rec": 46.26,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 8019.72,
+   "src_out": 8027.48,
+   "rec": 47.7,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  }
+ ],
+ "covers": []
+}

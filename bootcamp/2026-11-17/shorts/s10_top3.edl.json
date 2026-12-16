@@ -1,0 +1,138 @@
+{
+ "fps": 25,
+ "tc_start": 0,
+ "total": 55.88,
+ "gap_at": null,
+ "gap": 0,
+ "edl": [
+  {
+   "src_in": 5517.08,
+   "src_out": 5518.4,
+   "rec": 0,
+   "tag": "hook",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5519.08,
+   "src_out": 5526.0,
+   "rec": 1.32,
+   "tag": "hook",
+   "scale": 1.12,
+   "camimg": true
+  },
+  {
+   "src_in": 5426.6,
+   "src_out": 5431.36,
+   "rec": 8.24,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5432.88,
+   "src_out": 5434.56,
+   "rec": 13.0,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5455.4,
+   "src_out": 5465.44,
+   "rec": 14.68,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5466.24,
+   "src_out": 5470.56,
+   "rec": 24.72,
+   "tag": "main",
+   "scale": 1.12,
+   "camimg": true
+  },
+  {
+   "src_in": 5471.8,
+   "src_out": 5473.24,
+   "rec": 29.04,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5475.32,
+   "src_out": 5478.56,
+   "rec": 30.48,
+   "tag": "main",
+   "scale": 1.12,
+   "camimg": true
+  },
+  {
+   "src_in": 5481.68,
+   "src_out": 5487.84,
+   "rec": 33.72,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5488.44,
+   "src_out": 5491.88,
+   "rec": 39.88,
+   "tag": "main",
+   "scale": 1.12,
+   "camimg": true
+  },
+  {
+   "src_in": 5493.68,
+   "src_out": 5497.12,
+   "rec": 43.32,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5499.04,
+   "src_out": 5500.36,
+   "rec": 46.76,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5501.84,
+   "src_out": 5502.64,
+   "rec": 48.08,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5503.56,
+   "src_out": 5506.68,
+   "rec": 48.88,
+   "tag": "main",
+   "scale": 1.12,
+   "camimg": true
+  },
+  {
+   "src_in": 5507.92,
+   "src_out": 5509.6,
+   "rec": 52.0,
+   "tag": "main",
+   "scale": 1.0,
+   "camimg": true
+  },
+  {
+   "src_in": 5511.28,
+   "src_out": 5513.48,
+   "rec": 53.68,
+   "tag": "main",
+   "scale": 1.12,
+   "camimg": true
+  }
+ ],
+ "covers": []
+}
