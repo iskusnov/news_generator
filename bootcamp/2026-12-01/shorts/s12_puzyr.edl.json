@@ -18,7 +18,7 @@
    "rec": 7.8,
    "tag": "main",
    "scale": 1.12,
-   "scr": 1
+   "img": "q_zal.png"
   },
   {
    "src_in": 3065.16,
@@ -26,7 +26,7 @@
    "rec": 11.96,
    "tag": "main",
    "scale": 1.0,
-   "scr": 1
+   "img": "q_zal.png"
   },
   {
    "src_in": 3069.28,
@@ -34,7 +34,7 @@
    "rec": 14.92,
    "tag": "main",
    "scale": 1.12,
-   "scr": 1
+   "img": "q_zal.png"
   },
   {
    "src_in": 3070.28,
@@ -42,7 +42,7 @@
    "rec": 15.92,
    "tag": "main",
    "scale": 1.12,
-   "scr": 1
+   "img": "q_zal.png"
   },
   {
    "src_in": 3072.2,
