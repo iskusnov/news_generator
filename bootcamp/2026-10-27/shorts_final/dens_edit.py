@@ -8,9 +8,7 @@ l.S[s]['scenes'][i]={'kind':'stage','at':l.S[s]['scenes'][i]['at'],'out':l.S[s][
 i=l.cut(s,t(s,'Это',33))
 l.S[s]['scenes'][i+1]={'kind':'stage','at':l.S[s]['scenes'][i+1]['at'],'out':l.S[s]['scenes'][i+1]['out'],'actors':[
  A('ic',i='file-text',c='a',t='через спецификацию',z=160,x=CX,y=200,at=t(s,'через'),enter='pop',bob=6),
- A('tx',t='делается очень хорошо',sz=64,c='g',x=CX,y=450,at=t(s,'хорошо,'),enter='pop')]}
-k=[j for j,x in enumerate(l.S[s]['scenes']) if x['kind']=='steps'][0]
-l.add(s,k,I('мелкие части, не связанные','split',t(s,'мелкие')))
+ A('tx',t='делается очень хорошо',sz=64,c='g',x=CX,y=450,at=t(s,'делается'),enter='pop')]}
 s='s07_kognitivnaya_nagruzka'
 i=l.cut(s,t(s,'Нам',16.5))
 l.S[s]['scenes'][i]={'kind':'stage','at':l.S[s]['scenes'][i]['at'],'out':l.S[s]['scenes'][i]['out'],'actors':[
@@ -23,7 +21,6 @@ s='s08_kod_ne_chitaem'
 l.add(s,3,A('pill',t='на конференции показывали',c='w',x=CX,y=60,at=t(s,'конференции,'),enter='drop'))
 s='s09_zoom_s_zakazchikom'
 s10='s10_freymvork_za_12_chasov'
-l.add(s10,3,A('pill',t='более-менее работает',c='g',x=CX,y=230,at=t(s10,'работает',36),enter='up'))
 l.save()
 l=L()
 sc=l.S['s08_kod_ne_chitaem']['scenes'][1]
