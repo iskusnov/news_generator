@@ -16,6 +16,7 @@ for s in S:
         out.append((s['name'],f"-ss {ss:.3f} -i M/{s['ins']}.mp4 -vf fps=25,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2 -frames:v {n} {E}"));continue
     inp=f"-ss {max(0,s['src']):.3f} -i A"
     f=f"[0:v]fps=25,setpts=PTS-STARTPTS,crop=1280:684:0:0,hqdn3d=1:1:2.5:2.5,scale={s['W']}:{int(round(684*s['k']/2))*2}:flags=lanczos,unsharp=5:5:0.6:3:3:0,colorbalance=rm=-0.022:gm=-0.012:rh=-0.012:gh=-0.006,eq=contrast=1.05:saturation=1.0:gamma=1.03,pad=iw+700:ih:700:0:0xE7E4DC,crop=1920:1080:x='{s['x']}':y={s['y']}:exact=1,format=yuv420p[v0]"
+    if s.get('mid'): inp=f"-f lavfi -i color=c=0xF6F5F1:s=1920x1080:r=25";f="[0:v]format=yuv420p,scale=out_color_matrix=bt709:out_range=tv[v0]"
     k=1;last='v0'
     for o in s['ov']:
         a=o['a'];sk=max(0,-a)+o.get('off',0);d=max(0,a)
@@ -29,3 +30,4 @@ names=[n for n,_ in out]
 with open('job/shots.txt','w') as h:
     for (n,c),s in zip(out,S): h.write(f"{n}\t{s['nf']}\t{c}\n")
 print(len(out),len(set(names)))
+open('job/all.txt','w').write('\n'.join(names)+'\n')

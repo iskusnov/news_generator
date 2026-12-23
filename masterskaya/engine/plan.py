@@ -65,6 +65,11 @@ def face(a,b):
     if len(q)<1: return None
     return float(np.median(q[:,1]+q[:,3]/2)),float(np.median(q[:,2]+q[:,4]/2)),float(np.median(q[:,4]))
 last=(650,332,350)
+G8=np.array(json.load(open('../face.json')));PP=[] # тон фона холоднее, чем у ведущего → в кадре участник
+for r in G8[(G8[:,5]-G8[:,7]>3)&(G8[:,0]>1000)]:
+    if PP and r[0]-PP[-1][1]<1.2: PP[-1][1]=r[0]
+    else: PP.append([r[0],r[0]])
+PP=[(a-.35,b+.35) for a,b in PP]
 for e in E:
     a=sn(e['rec']);b=sn(e['rec']+e['nf']/25)
     cuts=[a]
@@ -91,8 +96,12 @@ for e in E:
             if nf<=0:continue
             if ins: shots.append(dict(t=m,nf=nf,ins=ins[2]));continue
             if e.get('gap'): raise SystemExit(('дыра в заставке',m,n))
-            sa=e['src_in']+m-a;f=face(sa,sa+n-m) or last;last=f
-            shots.append(dict(t=m,nf=nf,src=round(sa,3),f=[round(q) for q in f],z=zz,ch=e['ch']))
+            sa=e['src_in']+m-a
+            cc=sorted({m,n,*[sn(m+q-sa) for w_ in PP for q in w_ if sa+.1<q<sa+(n-m)-.1]})
+            for m2,n2 in zip(cc,cc[1:]):
+                s2=sa+m2-m;hid=any(w_[0]<s2+(n2-m2)/2<w_[1] for w_ in PP);nf=round((n2-m2)*25)
+                f=(None if hid else face(s2,s2+n2-m2)) or last;last=f
+                shots.append(dict(t=m2,nf=nf,src=round(s2,3),f=[round(q) for q in f],z=zz,ch=e['ch'],**({'hid':1} if hid else {})))
         z^=1
 D=700
 Z=[1.0,1.11]
@@ -104,12 +113,33 @@ for i,s in enumerate(shots):
     H=720*k;Wd=1280*k
     y=min(max(fy*k-(430 if s['z'] else 470),0),684*k-1080);y=max(y,0)
     full=min(0,max(960-fx*k,1920-Wd)); split=min(1200,max(1560-fx*k,1920-Wd))
+    def path(kind):
+        q=F[(F[:,0]>=s['src']-.6)&(F[:,0]<=s['src']+s['nf']/25+.6)&(F[:,4]>0)] if not s.get('hid') else []
+        cl=lambda v:min(0,max(960-v*k,1920-Wd)) if kind=='f' else min(1200,max(1560-v*k,1920-Wd))
+        if len(q)<4: return None
+        c=q[:,1]+q[:,3]/2;tt=q[:,0]-s['src'];n_=len(c)
+        c=np.array([np.median(c[max(0,i-2):i+3]) for i in range(n_)])
+        h=[];cur=np.median(c[:4]);db=45 if kind=='s' else 90
+        for v in c:
+            if v>cur+db: cur=v-db*.35
+            elif v<cur-db: cur=v+db*.35
+            h.append(cur)
+        g=np.arange(0,s['nf']/25+.9,.8);h=np.array(h)
+        w=np.exp(-((g[:,None]-tt[None,:]+.25)/.8)**2)+1e-9;y_=(w*h).sum(1)/w.sum(1)
+        v=[round(cl(a)) for a in y_]
+        v0=round(cl(fx));raw=[cl(a) for a,t_ in zip(c,tt) if -.1<t_<s['nf']/25+.1]
+        if not raw or max(abs(a-v0) for a in raw)<(105 if kind=='s' else 230): return None
+        ex_=str(v[-1])
+        for i_ in range(len(g)-2,-1,-1):
+            if v[i_]==v[i_+1] and ex_==str(v[i_+1]): continue
+            ex_=f"if(lt(t,{g[i_+1]:.1f}),{v[i_]}+{v[i_+1]-v[i_]}*(t-{g[i_]:.1f})/0.8,{ex_})"
+        return ex_
     # состояние
     st=sum(r[1] for r in ramps if r[0]+r[2]<=t0+.001);ex=str(st)
     for t,sg,d in ramps:
         if d and t<t1 and t+d>t0+.001: ex+=f"{'+' if sg>0 else '-'}(st(0,clip((t-{round(t-t0,3)})/{d},0,1))*0+ld(0)*ld(0)*(3-2*ld(0)))"
         elif not d and t0+.001<t<t1-.001: ex+=f"{'+' if sg>0 else '-'}gte(t,{round(t-t0-.01,3)})"
-    s.update(k=round(k,4),W=int(Wd/2)*2,H=int(H/2)*2,y=int(y),x=f"{D}-({round(full,1)}+({round(split-full,1)})*({ex}))")
+    s.update(k=round(k,4),W=int(Wd/2)*2,H=int(H/2)*2,y=int(y),x=(f"{D}-({pt})" if (pt:=path('s') if ex=='1' else path('f') if ex=='0' else None) else f"{D}-({round(full,1)}+({round(split-full,1)})*({ex}))"))
     ov=[]
     for q in B:
         if q['L']=='S':
@@ -121,9 +151,13 @@ for i,s in enumerate(shots):
                 ov.append(dict(id=q['id'],L='S',off=round(q['t0']-q['clip0'],2),a=round(a,3),b=round(e1-t0,3),x=px))
     for q in O:
         if q['t0']<t1-.001 and q['t1']>t0+.001 and q['t1']-q['t0']>1: ov.append(dict(id=q['id'],L='O',a=round(q['t0']-t0,3),b=round(q['t1']-t0,3),oy=q.get('oy',0)))
+    if s.get('hid'):
+        if len(ov)==1 and ov[0]['L']=='S': s['mid']=1;ov[0]['x']='360*(1-pow(1-clip(t/0.45,0,1),3))' if not (i and shots[i-1].get('mid')) else '360'
+        else:
+            g0=6056.6+(0 if not(i and shots[i-1].get('hid')) else s['t']-shots[i-1]['t']);s['src']=round(g0,3);print('подмена на слушающего ведущего',s['t'],[o['id'] for o in ov])
     s['ov']=ov
     import hashlib
-    s['name']='c_'+hashlib.md5(json.dumps([s['src'],s['nf'],s['x'],s['y'],s['W'],ov]).encode()).hexdigest()[:12]
+    s['name']='c_'+hashlib.md5(json.dumps([s['src'],s['nf'],s['x'],s['y'],s['W'],ov]+(['mid'] if s.get('mid') else [])).encode()).hexdigest()[:12]
 tot=sum(s['nf'] for s in shots);print('шотов',len(shots),'кадров',tot,'надо',round(END*25))
 t=0
 for s in shots: assert abs(s['t']-t)<.021,(s['t'],t); t+=s['nf']/25
