@@ -1,11 +1,21 @@
 # План кадра: шоты камеры + сцены → shots.json, ext.json (докуда рендерить сцену), sfx.json
-import json,numpy as np,bisect
+import json,os,numpy as np,bisect
 E=json.load(open('../edl2.json'));S=json.load(open('scenes.json'));F=np.array(json.load(open('../face.json')))[:,:5]
 W=json.load(open('../words.json'))['words'];ws=np.array([w['start'] for w in W]);we=np.array([w['end'] for w in W])
 sn=lambda x:round(round(x*25)/25,2)
 END=E[-1]['rec']+E[-1]['nf']/25
 gaps=[(sn(e['rec']),sn(e['rec']+e['nf']/25)) for e in E if e.get('gap')]
 S.sort(key=lambda s:s['t0'])
+# ручные правки плана после просмотра финала (overrides.json, необязательный):
+# tm_drop — события, где меняется только заголовок: ради них панель не держим; tm_add — события внутри рамок, план их сам не видит;
+# t0/t1 — другое начало или конец сцены; changed — сцены, перерисованные после рендера: планы с ними получают новые имена
+OV=json.load(open('overrides.json')) if os.path.exists('overrides.json') else {}
+R4=set(OV.get('changed',[]))
+for s in S:
+    i=s['id']
+    if i in OV.get('t1',{}): s['t1']=OV['t1'][i]
+    if i in OV.get('t0',{}): s['clipt']=s['t0'];s['t0']=OV['t0'][i];s['tm']=[x for x in s['tm'] if x>s['t0']-.76]
+    s['tm']=sorted({x for x in s['tm'] if not any(abs(x-h)<.06 for h in OV.get('tm_drop',{}).get(i,()))}|set(OV.get('tm_add',{}).get(i,())))
 B=[s for s in S if s['L']!='O'];O=[s for s in S if s['L']=='O']
 # «дышащий» разворот: если на панели ничего не происходит, Саша возвращается на весь кадр, к следующему слову панель выезжает снова
 NB=[]
@@ -17,8 +27,8 @@ for s in B:
         st=sn(ev[1]-1.5);ev=ev[1:]
     for x,y in zip(ev,ev[1:]):
         if y-x>10.5 and x+5.5-st>5:
-            q=dict(s);q.update(t0=st,t1=sn(x+5.5),clip0=s['t0'],ev=[v for v in s['ev'] if st<=v[1]<x+5.5]);NB.append(q);st=sn(y-.9)
-    q=dict(s);q.update(t0=st,clip0=s['t0'],ev=[v for v in s['ev'] if st<=v[1]])
+            q=dict(s);q.update(t0=st,t1=sn(x+5.5),clip0=s.get('clipt',s['t0']),ev=[v for v in s['ev'] if st<=v[1]<x+5.5]);NB.append(q);st=sn(y-.9)
+    q=dict(s);q.update(t0=st,clip0=s.get('clipt',s['t0']),ev=[v for v in s['ev'] if st<=v[1]])
     if s['t1']-ev[-1]>9.5: q['t1']=sn(ev[-1]+7.5)
     NB.append(q)
 B=NB
@@ -127,7 +137,7 @@ while i<len(shots)-1: # чужое окно на долю секунды ряд�
 D=700
 Z=[1.0,1.11]
 for i,s in enumerate(shots):
-    if 'ins' in s: s['name']=f"i_{s['ins']}_{round((s['t']-next(x['t0'] for x in B if x['id']==s['ins']))*25)}_{s['nf']}";continue
+    if 'ins' in s: s['name']=f"i{'4' if s['ins'] in R4 else ''}_{s['ins']}_{round((s['t']-next(x['t0'] for x in B if x['id']==s['ins']))*25)}_{s['nf']}";continue
     t0,t1=s['t'],s['t']+s['nf']/25
     k=1920*Z[s['z']]/1216;fx,fy,_=s['f']
     if s['f'][2]>470: k=1920/1216
@@ -144,14 +154,14 @@ for i,s in enumerate(shots):
         cl=lambda v:min(0,max(960-v*k,1920-Wd)) if kind=='f' else min(1200,max(1560-v*k,1920-Wd))
         if len(q)<4: return None
         c=q[:,1]+q[:,3]/2;tt=q[:,0]-s['src'];n_=len(c)
-        c=np.array([np.median(c[max(0,i-2):i+3]) for i in range(n_)])
+        hw=2;c=np.array([np.median(c[max(0,i-hw):i+hw+1]) for i in range(n_)])
         h=[];cur=np.median(c[:4]);db=45 if kind=='s' else 90
         for v in c:
             if v>cur+db: cur=v-db*.35
             elif v<cur-db: cur=v+db*.35
             h.append(cur)
         g=np.arange(0,s['nf']/25+.9,.8);h=np.array(h)
-        w=np.exp(-((g[:,None]-tt[None,:]+.25)/.8)**2)+1e-9;y_=(w*h).sum(1)/w.sum(1)
+        w=np.exp(-((g[:,None]-tt[None,:]+.25)/(.8 if hw else .35))**2)+1e-9;y_=(w*h).sum(1)/w.sum(1)
         v=[round(cl(a)) for a in y_]
         v0=round(cl(fx));raw=[cl(a) for a,t_ in zip(c,tt) if -.1<t_<s['nf']/25+.1]
         if not raw or max(abs(a-v0) for a in raw)<(105 if kind=='s' else 230): return None
@@ -186,7 +196,7 @@ for i,s in enumerate(shots):
             g0=6056.6+(0 if not(i and shots[i-1].get('hid')) else s['t']-shots[i-1]['t']);s['src']=round(g0,3);print('подмена на слушающего ведущего',s['t'],[o['id'] for o in ov])
     s['ov']=ov
     import hashlib
-    s['name']='c_'+hashlib.md5(json.dumps([s['src'],s['nf'],s['x'],s['y'],s['W'],ov]+(['mid'] if s.get('mid') else [])).encode()).hexdigest()[:12]
+    s['name']='c_'+hashlib.md5(json.dumps([s['src'],s['nf'],s['x'],s['y'],s['W'],ov]+(['mid2'] if s.get('mid') else [])+(['r4'] if any(o['id'] in R4 for o in ov) else [])).encode()).hexdigest()[:12]
 tot=sum(s['nf'] for s in shots);print('шотов',len(shots),'кадров',tot,'надо',round(END*25))
 t=0
 for s in shots: assert abs(s['t']-t)<.021,(s['t'],t); t+=s['nf']/25
