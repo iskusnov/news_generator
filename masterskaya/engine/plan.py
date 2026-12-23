@@ -13,13 +13,20 @@ for s in B:
     if s['L']!='S': NB.append(s);continue
     ev=[x for x in s['tm'] if x<s['t1']-.3] or [s['t0']]
     st=s['t0'];part=0
+    if len(ev)>1 and ev[1]-ev[0]>3.6 and not any(abs(o['t1']-s['t0'])<1.7 for o in B if o is not s): # заголовок без содержимого держать на экране незачем
+        st=sn(ev[1]-1.5);ev=ev[1:]
     for x,y in zip(ev,ev[1:]):
-        if y-x>14 and x+5.5-st>5:
+        if y-x>10.5 and x+5.5-st>5:
             q=dict(s);q.update(t0=st,t1=sn(x+5.5),clip0=s['t0'],ev=[v for v in s['ev'] if st<=v[1]<x+5.5]);NB.append(q);st=sn(y-.9)
     q=dict(s);q.update(t0=st,clip0=s['t0'],ev=[v for v in s['ev'] if st<=v[1]])
     if s['t1']-ev[-1]>9.5: q['t1']=sn(ev[-1]+7.5)
     NB.append(q)
 B=NB
+for i_ in [s for s in B if s['L']=='I']: # вставка внутри разворота делит его на две части
+    for s in list(B):
+        if s['L']=='S' and s['t0']<i_['t0']-.5 and s['t1']>i_['t1']+.5:
+            q=dict(s);q.update(t0=i_['t1'],ev=[v for v in s['ev'] if v[1]>=i_['t1']]);s['t1']=i_['t0'];B.append(q)
+B.sort(key=lambda s:s['t0'])
 # главы не пересекать
 for s in B+O:
     if s['ch']<99:
@@ -70,6 +77,13 @@ for r in G8[(G8[:,5]-G8[:,7]>3)&(G8[:,0]>1000)]:
     if PP and r[0]-PP[-1][1]<1.2: PP[-1][1]=r[0]
     else: PP.append([r[0],r[0]])
 PP=[(a-.35,b+.35) for a,b in PP]
+# проверено глазами по 5 кадрам/с (id/): остальные окна участников
+PP+=[(a-.28,b+.28) for a,b in json.load(open('people.json'))]
+PP.sort();q_=[list(PP[0])]
+for a,b in PP[1:]:
+    if a<=q_[-1][1]+.6: q_[-1][1]=max(q_[-1][1],b)
+    else: q_.append([a,b])
+PP=[tuple(x) for x in q_]
 for e in E:
     a=sn(e['rec']);b=sn(e['rec']+e['nf']/25)
     cuts=[a]
@@ -103,6 +117,13 @@ for e in E:
                 f=(None if hid else face(s2,s2+n2-m2)) or last;last=f
                 shots.append(dict(t=m2,nf=nf,src=round(s2,3),f=[round(q) for q in f],z=zz,ch=e['ch'],**({'hid':1} if hid else {})))
         z^=1
+i=1
+while i<len(shots)-1: # чужое окно на долю секунды рядом со вставкой: вставка просто длиннее
+    s=shots[i]
+    if s.get('hid') and s['nf']<=14 and not any(b['L']=='S' and b['t0']<=s['t']+.01 and b['t1']>=s['t']+s['nf']/25-.01 for b in B):
+        if 'ins' in shots[i-1]: shots[i-1]['nf']+=s['nf'];shots.pop(i);continue
+        if 'ins' in shots[i+1]: shots[i+1]['nf']+=s['nf'];shots[i+1]['t']=s['t'];shots.pop(i);continue
+    i+=1
 D=700
 Z=[1.0,1.11]
 for i,s in enumerate(shots):
@@ -112,6 +133,11 @@ for i,s in enumerate(shots):
     if s['f'][2]>470: k=1920/1216
     H=720*k;Wd=1280*k
     y=min(max(fy*k-(430 if s['z'] else 470),0),684*k-1080);y=max(y,0)
+    q_=F[(F[:,0]>=s['src']-.3)&(F[:,0]<=s['src']+s['nf']/25+.3)&(F[:,4]>0)] # макушка в кадре на всём плане
+    if len(q_)>2 and not s.get('hid'):
+        top_=np.percentile(q_[:,2]-.12*q_[:,4],12)
+        if (top_*k-y)<20 and k>1920/1216: k=1920/1216;H=720*k;Wd=1280*k;full=0;y=min(max(fy*k-430,0),684*k-1080)
+        y=max(0,min(y,top_*k-30))
     full=min(0,max(960-fx*k,1920-Wd)); split=min(1200,max(1560-fx*k,1920-Wd))
     def path(kind):
         q=F[(F[:,0]>=s['src']-.6)&(F[:,0]<=s['src']+s['nf']/25+.6)&(F[:,4]>0)] if not s.get('hid') else []
@@ -152,7 +178,10 @@ for i,s in enumerate(shots):
     for q in O:
         if q['t0']<t1-.001 and q['t1']>t0+.001 and q['t1']-q['t0']>1: ov.append(dict(id=q['id'],L='O',a=round(q['t0']-t0,3),b=round(q['t1']-t0,3),oy=q.get('oy',0)))
     if s.get('hid'):
-        if len(ov)==1 and ov[0]['L']=='S': s['mid']=1;ov[0]['x']='360*(1-pow(1-clip(t/0.45,0,1),3))' if not (i and shots[i-1].get('mid')) else '360'
+        if ov and all(o['L']=='S' for o in ov):
+            s['mid']=1
+            for o in ov[1:]: o['x']='360'
+            ov[0]['x']='360*(1-pow(1-clip(t/0.45,0,1),3))' if not (i and shots[i-1].get('mid')) else '360'
         else:
             g0=6056.6+(0 if not(i and shots[i-1].get('hid')) else s['t']-shots[i-1]['t']);s['src']=round(g0,3);print('подмена на слушающего ведущего',s['t'],[o['id'] for o in ov])
     s['ov']=ov
