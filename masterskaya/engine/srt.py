@@ -22,6 +22,11 @@ for l in open('fixes.txt'):
         a,b=[x.strip() for x in l.split('→')];c=rep(a,b)
         if not c: print('нет:',a)
 W=[x for x in W if n(x['w'])]
+for i in range(1,len(W)):
+    a,b=W[i-1],W[i]
+    if not re.search(r'[.?!:«»]$',a['w']) and re.match(r'[А-ЯЁ]',b['w']):
+        b['w']=b['w'][0].lower()+b['w'][1:]
+        if a['w'][-1]!=',' and a['w'][-1]!='—' and n(b['w']) in('но','а','что','чтобы','потому','который','которые','когда','куда'): a['w']+=','
 for i,x in enumerate(W):
     if i and re.search(r'[.?!]$',W[i-1]['w']): x['w']=x['w'][0].upper()+x['w'][1:]
 def T(t): return f"{int(t//3600):02d}:{int(t%3600//60):02d}:{int(t%60):02d},{int(t%1*1000):03d}"
